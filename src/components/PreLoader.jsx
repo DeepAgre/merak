@@ -63,15 +63,15 @@ const PreLoader = () => {
 
           {/* 2. CENTER BRANDING - FIXED CLIPPING FOR ITALICS */}
           <div className="relative z-10 flex flex-col items-center w-full">
-            {/* Delight Container */}
+            {/* Brand container */}
             <div className="overflow-hidden py-2 px-6">
               <motion.h1 
                 variants={textVariants}
                 initial="initial"
                 animate="animate"
-                className="text-[16vw] md:text-[10vw] font-serif font-black text-black leading-[0.9] tracking-tighter"
+                className="text-[12vw] md:text-[8vw] font-serif font-black text-black leading-[0.9] tracking-tighter"
               >
-                Delight
+                Flourivelle
               </motion.h1>
             </div>
 
@@ -96,7 +96,7 @@ const PreLoader = () => {
               animate={{ opacity: 0.6 }}
               className="text-[10px] uppercase tracking-[0.4em] text-black font-bold mb-4"
             >
-              Artisan Bakes
+              Bakery Concept
             </motion.p>
             <div className="flex items-baseline gap-1">
               <span className="text-6xl font-black text-black tabular-nums">

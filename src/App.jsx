@@ -5,17 +5,15 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import CustomOrder from './components/CustomOrder'; 
 import Ingredients from './components/Ingredients';
-import AboutKhushi from './components/AboutKhushi'; 
+import AboutProject from './components/AboutProject';
 import Marquee from './components/Marquee';
 import Menu from './components/Menu';
-import Testimonials from './components/Testimonials';
-import FeedbackForm from './components/FeedbackForm'; 
+import Portfolio from './components/Portfolio';
 import Footer from './components/Footer';
 import Cart from './components/Cart';
 import ProductModal from './components/ProductModal';
 import Toast from './components/Toast';
 import PreLoader from './components/PreLoader';
-import ClientDashboard from './components/ClientDashboard';
 
 const BakeryApp = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -24,18 +22,16 @@ const BakeryApp = () => {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false); 
   
-  // Custom router state: 'store' for storefront, 'admin' for Khushi's Console
-  const [view, setView] = useState('store');
   
   const [cartItems, setCartItems] = useState(() => {
     try {
-      const saved = localStorage.getItem('Delight_Bakehouse_cart');
+      const saved = localStorage.getItem('flourivelle_demo_cart');
       return saved ? JSON.parse(saved) : [];
-    } catch (e) { return []; }
+    } catch { return []; }
   });
 
   useEffect(() => {
-    localStorage.setItem('Delight_Bakehouse_cart', JSON.stringify(cartItems));
+    localStorage.setItem('flourivelle_demo_cart', JSON.stringify(cartItems));
   }, [cartItems]);
 
   useEffect(() => {
@@ -94,25 +90,6 @@ const BakeryApp = () => {
     }).format(cartTotal), [cartTotal]
   );
 
-  // Updated Checkout Logic: Correctly receives and formats the full dynamic message
-  const handleCheckout = useCallback((type, deliveryDate, address, fullOrderSummary) => {
-    const khushiNumber = "919136371662"; 
-
-    if (type === 'whatsapp') {
-      let finalMessage = fullOrderSummary;
-      
-      // Fallback message composition if the string is empty
-      if (!finalMessage) {
-        const itemSummary = cartItems.map(i => `• ${i.name} (x${i.qty}) = ₹${i.price * i.qty}`).join('\n');
-        finalMessage = `Hi Khushi! I'd like to place an order...\n\n${itemSummary}\n\nTotal: ${formattedTotal}\nDelivery Date: ${deliveryDate}\nAddress: ${address}`;
-      }
-
-      window.open(`https://wa.me/${khushiNumber}?text=${encodeURIComponent(finalMessage)}`, '_blank');
-    } else if (type === 'call') {
-      window.open(`tel:+${khushiNumber}`, '_self');
-    }
-  }, [cartItems, formattedTotal]);
-
   return (
     <div className="relative w-full min-h-screen bg-[#080808] text-white overflow-x-hidden">
       
@@ -124,7 +101,6 @@ const BakeryApp = () => {
       {/* 2. ONLY RENDER APP CONTENT ONCE LOADED */}
       {!isLoading && (
         <div className="animate-in fade-in duration-1000">
-          {view === 'store' ? (
             <>
               {/* Dynamic Customer Drawer Overlay */}
               <Cart 
@@ -134,10 +110,10 @@ const BakeryApp = () => {
                 total={formattedTotal} 
                 updateQty={updateQty}
                 removeItem={(id) => setCartItems(prev => prev.filter(i => i.id !== id))}
-                onCheckout={handleCheckout}
               />
 
               <ProductModal 
+                key={selectedProduct?.id || 'product-modal'}
                 product={selectedProduct} 
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
@@ -146,11 +122,9 @@ const BakeryApp = () => {
 
               <Toast show={showToast} message="Added to your bag!" />
               
-              {/* Added onAdminClick callback to transition to dashboard securely */}
               <Navbar 
                 cartCount={cartCount} 
                 onOpenCart={() => setIsCartOpen(true)} 
-                onAdminClick={() => setView('admin')} 
               />
 
               {/* 3. SMOOTH MOMENTUM SCROLL LAYOUT */}
@@ -158,24 +132,15 @@ const BakeryApp = () => {
                 <main className="relative w-full">
                   <Hero isParentLoading={false} />
                   <Marquee />
-                  <section id="about"><AboutKhushi /></section>
+                  <AboutProject />
                   <section id="ingredients"><Ingredients /></section>
                   <section id="custom"><CustomOrder /></section>
                   <section id="menu"><Menu onProductSelect={handleProductSelect} /></section>
-                  <section id="feedback">
-                    <Testimonials />
-                    <FeedbackForm />
-                  </section>
-                  <section id="contact">
-                    <Footer onAdminClick={() => setView('admin')} />
-                  </section>
+                  <Portfolio />
+                  <Footer />
                 </main>
               </SmoothScroll>
             </>
-          ) : (
-            /* Secure Baker Console view */
-            <ClientDashboard onBackToStore={() => setView('store')} />
-          )}
         </div>
       )}
     </div>

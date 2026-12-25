@@ -7,7 +7,7 @@ const Marquee = () => {
     "Hand-Painted Chocolates",
     "Luxury Patisserie",
     "Designed for You",
-    "Crafted in Thane",
+    "Fictional Bakehouse",
     "Artisanal Sweets"
   ];
 

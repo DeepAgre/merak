@@ -1,16 +1,21 @@
-# React + Vite
+# Flourivelle Bakehouse
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Flourivelle is a fictional bakery ecommerce portfolio concept designed and developed by Deep Prakash Agre. The original bakery has closed. This project no longer accepts orders, deliveries, feedback, or payments.
 
-Currently, two official plugins are available:
+## Explore
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Browse and sort sample products.
+- Select portions and add products to a local demo bag.
+- Experiment with the AI cake concept generator, which uses an external service and may be unavailable.
+- Visit the creator section for GitHub, LinkedIn, email, and resume links.
 
-## React Compiler
+## Run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Build with `npm run build` and check code with `npm run lint`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The portfolio resume is copied from `Deep_Prakash_Agre_Software_Development_Resume.pdf` into `public/Deep_Prakash_Agre_Resume.pdf` so it can be linked from the deployed site.

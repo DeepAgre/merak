@@ -40,7 +40,7 @@ const ingredients = [
     title: "Seasonal Harvest",
     subtitle: "Vibrancy Layer",
     img: fruitImg,
-    spec: "Thane Local Sourcing",
+    spec: "Seasonal Selection",
     text: "Fruits selected at peak maturity to balance sweetness with acidity.",
     gridClass: "lg:col-span-4" 
   }
@@ -87,7 +87,7 @@ const Ingredients = () => {
              <p className="text-white/20 text-[9px] uppercase tracking-[0.4em] font-mono leading-loose text-right">
                 [ Ingredient Assay ] <br />
                 Ver: 2026.Studio <br />
-                Delight Bakehouse Thane
+                Flourivelle Concept Studio
              </p>
           </div>
         </div>
@@ -121,7 +121,7 @@ const Ingredients = () => {
                 
                 <div className="flex justify-between items-start">
                    <span className="text-[9px] font-mono text-white/50 uppercase tracking-widest">{item.spec}</span>
-                   <span className="text-[9px] font-mono text-[#E89EB8]">BT // {item.id}</span>
+                   <span className="text-[9px] font-mono text-[#E89EB8]">FL // {item.id}</span>
                 </div>
                 
                 <div className="relative z-10">

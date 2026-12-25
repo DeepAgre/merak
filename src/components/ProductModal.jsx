@@ -1,14 +1,9 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const ProductModal = ({ isOpen, onClose, product, onAddToBag }) => {
-  const [selectedVariant, setSelectedVariant] = useState(null);
-
-  useEffect(() => {
-    if (product?.variants?.length > 0) {
-      setSelectedVariant(product.variants[0]);
-    }
-  }, [product]);
+  const [selectedVariantSize, setSelectedVariantSize] = useState(null);
+  const selectedVariant = product?.variants?.find(variant => variant.size === selectedVariantSize) || product?.variants?.[0];
 
   // Memoize the handleAddClick to prevent unnecessary re-renders
   const handleAddClick = () => {
@@ -95,7 +90,7 @@ const ProductModal = ({ isOpen, onClose, product, onAddToBag }) => {
                     {product.variants?.map((v) => (
                       <button
                         key={v.size}
-                        onClick={() => setSelectedVariant(v)}
+                        onClick={() => setSelectedVariantSize(v.size)}
                         className={`px-4 py-2.5 rounded-xl border transition-colors duration-200 font-bold text-[9px] uppercase tracking-widest ${
                           selectedVariant?.size === v.size 
                           ? 'border-[#E89EB8] bg-[#E89EB8] text-black' 

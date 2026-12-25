@@ -14,21 +14,18 @@ const Hero = ({ isParentLoading }) => {
 
   // Mouse Parallax (Disabled on mobile for performance/logic)
   const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
   const smoothMouseX = useSpring(mouseX, { damping: 30, stiffness: 100 });
-  const smoothMouseY = useSpring(mouseY, { damping: 30, stiffness: 100 });
 
   useEffect(() => {
     const handleMouseMove = (e) => {
       if (window.innerWidth < 1024) return; // Don't run on mobile
-      const { clientX, clientY } = e;
-      const { innerWidth, innerHeight } = window;
+      const { clientX } = e;
+      const { innerWidth } = window;
       mouseX.set((clientX / innerWidth) - 0.5);
-      mouseY.set((clientY / innerHeight) - 0.5);
     };
     window.addEventListener("mousemove", handleMouseMove);
     return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [mouseX, mouseY]);
+  }, [mouseX]);
 
   // Optimized Scroll Animations
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
@@ -57,7 +54,7 @@ const Hero = ({ isParentLoading }) => {
   return (
     <section 
       ref={heroRef}
-      className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-[#0a0a0a]" 
+      className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-[#0a0a0a] pt-32 pb-16"
       id="hero"
     >
       {/* 1. BACKGROUND LAYER */}
@@ -67,7 +64,7 @@ const Hero = ({ isParentLoading }) => {
       >
         <img 
           src={bgImage} 
-          alt="Delight Bakehouse Texture" 
+          alt="Cake texture for Flourivelle Bakehouse"
           className="w-full h-full object-cover grayscale-[40%] contrast-[110%]"
           loading="eager"
         />
@@ -95,7 +92,7 @@ const Hero = ({ isParentLoading }) => {
               transition={{ delay: 0.4 }}
               className="uppercase tracking-[0.6em] text-[9px] font-bold text-[#E89EB8]"
             >
-              Thane Studio
+              A Bakery Concept by Deep Prakash Agre
             </motion.span>
           </div>
           
@@ -107,8 +104,8 @@ const Hero = ({ isParentLoading }) => {
             className="mb-8 lg:mb-12"
           >
             <div className="overflow-hidden leading-[1]">
-              <motion.h1 variants={itemVars} className="text-[18vw] lg:text-[11rem] font-serif text-white tracking-tighter">
-                Delight
+              <motion.h1 variants={itemVars} className="text-[12vw] lg:text-[8rem] font-serif text-white tracking-tighter">
+                Flourivelle
               </motion.h1>
             </div>
             <div className="overflow-hidden leading-[1] mt-[-2vw]">
@@ -131,7 +128,7 @@ const Hero = ({ isParentLoading }) => {
             >
               Crafting sculptural confections <br/>
               <span className="text-white/90 font-normal not-italic text-sm md:text-lg block mt-2">
-                Designed by Khushi Manjrekar
+                An ecommerce portfolio project by Deep Prakash Agre
               </span>
             </motion.div>
             
@@ -145,14 +142,14 @@ const Hero = ({ isParentLoading }) => {
                 onClick={() => document.getElementById('menu').scrollIntoView({ behavior: 'smooth' })}
                 className="w-full sm:w-auto px-10 py-4 bg-[#E89EB8] text-black rounded-full text-[10px] font-black uppercase tracking-[0.2em] shadow-lg active:scale-95 transition-transform"
               >
-                Deconstruct Menu
+                Explore the menu
               </button>
 
               <button 
                 onClick={() => document.getElementById('custom').scrollIntoView({ behavior: 'smooth' })}
                 className="w-full sm:w-auto px-10 py-4 border border-white/20 backdrop-blur-md text-white rounded-full text-[10px] font-black uppercase tracking-[0.2em] hover:bg-white/10 active:scale-95 transition-all"
               >
-                Start Project
+                Try the cake studio
               </button>
             </motion.div>
           </div>

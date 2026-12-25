@@ -8,7 +8,7 @@ const KineticBackground = memo(() => (
       transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
       className="text-[200px] font-serif font-black text-white whitespace-nowrap"
     >
-      Delight Bakehouse • ARCHITECTURAL CAKERY • THANE STUDIO •
+      FLOURIVELLE • CAKE CONCEPT LAB • PORTFOLIO DEMO •
     </motion.div>
   </div>
 ));
@@ -36,7 +36,7 @@ const CustomOrder = () => {
 
       const textRes = await fetch(
         `https://text.pollinations.ai/${encodeURIComponent(
-          `You are Chef Khushi. Create 1 unique gourmet cake flavor and 1 logical reason why it fits the theme "${prompt}". Return ONLY in this format: Flavor: [Name] | Reason: [Why it fits]`
+          `Create 1 unique gourmet cake flavor and 1 logical reason why it fits the theme "${prompt}". Return ONLY in this format: Flavor: [Name] | Reason: [Why it fits]`
         )}?model=openai&cache=false`
       );
 
@@ -83,18 +83,6 @@ const CustomOrder = () => {
 
   };
 
-  const handleConsultation = () => {
-
-    const message =
-      `Hi Khushi, I'm interested in a custom ${prompt || "bespoke"} cake from Delight Bakehouse!`;
-
-    window.open(
-      `https://wa.me/919833503525?text=${encodeURIComponent(message)}`,
-      "_blank"
-    );
-
-  };
-
   return (
 
     <section className="py-24 relative overflow-hidden min-h-screen bg-[#080808] text-white font-sans">
@@ -130,18 +118,10 @@ const CustomOrder = () => {
             transition={{ delay: 0.2 }}
             className="text-white/50 text-xl md:text-2xl max-w-3xl mb-12 leading-relaxed"
           >
-            Tell us your theme and our AI will generate a unique cake flavor
-            and design concept for you.
+            Enter a theme to explore an AI generated flavor and visual concept. This is a creative demo, not a custom order form.
           </motion.p>
 
-          <motion.button
-            onClick={handleConsultation}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="bg-white text-black px-16 py-6 rounded-full font-black uppercase tracking-widest text-sm hover:bg-[#E89EB8] transition-all shadow-2xl"
-          >
-            Chat With Baker
-          </motion.button>
+          <a href="#portfolio" className="bg-white text-black px-10 py-5 rounded-full font-black uppercase tracking-widest text-sm hover:bg-[#E89EB8] transition-all shadow-2xl">Meet the creator</a>
 
         </div>
 
