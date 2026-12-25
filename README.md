@@ -1,21 +1,11 @@
-# Flourivelle Bakehouse
+# merak
 
-Flourivelle is a fictional bakery ecommerce portfolio concept designed and developed by Deep Prakash Agre. The original bakery has closed. This project no longer accepts orders, deliveries, feedback, or payments.
+A premium patisserie ecommerce portfolio concept by Deep Prakash Agre.
 
-## Explore
+The responsive storefront includes eight distinct products, category filters, search, sorting, product options, a persistent shopping bag, MERAK10 welcome benefits, delivery scheduling, gift messages, order review and simulated confirmation. Photography is served from Unsplash. The AI cake generator is not part of the storefront.
 
-- Browse and sort sample products.
-- Select portions and add products to a local demo bag.
-- Experiment with the AI cake concept generator, which uses an external service and may be unavailable.
-- Visit the creator section for GitHub, LinkedIn, email, and resume links.
+This is a fictional store. Checkout sends no orders, collects no payment, and keeps delivery form data only in page memory. Live commerce requires a merchant payment integration and an order backend.
 
-## Run locally
+Run `npm install` and `npm run dev`. Validate with `npm run build` and `npm run lint`.
 
-```sh
-npm install
-npm run dev
-```
-
-Build with `npm run build` and check code with `npm run lint`.
-
-The portfolio resume is copied from `Deep_Prakash_Agre_Software_Development_Resume.pdf` into `public/Deep_Prakash_Agre_Resume.pdf` so it can be linked from the deployed site.
+Creator links and a software development resume are available in the footer.

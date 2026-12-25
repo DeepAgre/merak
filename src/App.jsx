@@ -1,150 +1,58 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { AnimatePresence } from 'framer-motion';
-import SmoothScroll from './components/SmoothScroll';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import CustomOrder from './components/CustomOrder'; 
-import Ingredients from './components/Ingredients';
-import AboutProject from './components/AboutProject';
-import Marquee from './components/Marquee';
-import Menu from './components/Menu';
-import Portfolio from './components/Portfolio';
-import Footer from './components/Footer';
-import Cart from './components/Cart';
-import ProductModal from './components/ProductModal';
-import Toast from './components/Toast';
-import PreLoader from './components/PreLoader';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, ArrowRight, ShoppingBag, X, Menu, Search, Plus, Minus, Truck, Gift, Check, ChevronDown, Clock, ShieldCheck, MapPin, Package, Github, Linkedin, FileText, Mail } from 'lucide-react';
+import './merak.css';
 
-const BakeryApp = () => {
-  const [isLoading, setIsLoading] = useState(true);
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const [showToast, setShowToast] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState(null);
-  const [isModalOpen, setIsModalOpen] = useState(false); 
-  
-  
-  const [cartItems, setCartItems] = useState(() => {
-    try {
-      const saved = localStorage.getItem('flourivelle_demo_cart');
-      return saved ? JSON.parse(saved) : [];
-    } catch { return []; }
-  });
-
-  useEffect(() => {
-    localStorage.setItem('flourivelle_demo_cart', JSON.stringify(cartItems));
-  }, [cartItems]);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 3500);
-    return () => clearTimeout(timer);
-  }, []);
-
-  const handleSkipIntro = useCallback(() => setIsLoading(false), []);
-
-  const handleProductSelect = useCallback((product) => {
-    setSelectedProduct(product);
-    setIsModalOpen(true);
-  }, []);
-
-  const addToCart = useCallback((productWithVariant) => {
-    setCartItems(prev => {
-      const existing = prev.find(item => item.id === productWithVariant.id);
-      if (existing) {
-        return prev.map(item => 
-          item.id === productWithVariant.id ? { ...item, qty: item.qty + 1 } : item
-        );
-      }
-      return [...prev, { ...productWithVariant, qty: 1 }];
-    });
-    setShowToast(true);
-  }, []);
-
-  useEffect(() => {
-    if (showToast) {
-      const t = setTimeout(() => setShowToast(false), 3000);
-      return () => clearTimeout(t);
-    }
-  }, [showToast]);
-
-  const updateQty = useCallback((id, change) => {
-    setCartItems(prev => prev.map(item => {
-      if (item.id === id) {
-        const newQty = Math.max(0, item.qty + change);
-        return { ...item, qty: newQty };
-      }
-      return item;
-    }).filter(item => item.qty > 0));
-  }, []);
-
-  const { cartTotal, cartCount } = useMemo(() => {
-    const total = cartItems.reduce((acc, item) => acc + (item.price * item.qty), 0);
-    const count = cartItems.reduce((acc, item) => acc + item.qty, 0);
-    return { cartTotal: total, cartCount: count };
-  }, [cartItems]);
-
-  const formattedTotal = useMemo(() => 
-    new Intl.NumberFormat('en-IN', {
-      style: 'currency', currency: 'INR', maximumFractionDigits: 0
-    }).format(cartTotal), [cartTotal]
-  );
-
-  return (
-    <div className="relative w-full min-h-screen bg-[#080808] text-white overflow-x-hidden">
-      
-      {/* 1. ALWAYS RENDER PRELOADER ON TOP */}
-      <AnimatePresence mode="wait">
-        {isLoading && <PreLoader key="loader" onSkip={handleSkipIntro} />}
-      </AnimatePresence>
-
-      {/* 2. ONLY RENDER APP CONTENT ONCE LOADED */}
-      {!isLoading && (
-        <div className="animate-in fade-in duration-1000">
-            <>
-              {/* Dynamic Customer Drawer Overlay */}
-              <Cart 
-                isOpen={isCartOpen} 
-                onClose={() => setIsCartOpen(false)} 
-                items={cartItems} 
-                total={formattedTotal} 
-                updateQty={updateQty}
-                removeItem={(id) => setCartItems(prev => prev.filter(i => i.id !== id))}
-              />
-
-              <ProductModal 
-                key={selectedProduct?.id || 'product-modal'}
-                product={selectedProduct} 
-                isOpen={isModalOpen}
-                onClose={() => setIsModalOpen(false)}
-                onAddToBag={addToCart}
-              />
-
-              <Toast show={showToast} message="Added to your bag!" />
-              
-              <Navbar 
-                cartCount={cartCount} 
-                onOpenCart={() => setIsCartOpen(true)} 
-              />
-
-              {/* 3. SMOOTH MOMENTUM SCROLL LAYOUT */}
-              <SmoothScroll isPaused={isCartOpen || isModalOpen}>
-                <main className="relative w-full">
-                  <Hero isParentLoading={false} />
-                  <Marquee />
-                  <AboutProject />
-                  <section id="ingredients"><Ingredients /></section>
-                  <section id="custom"><CustomOrder /></section>
-                  <section id="menu"><Menu onProductSelect={handleProductSelect} /></section>
-                  <Portfolio />
-                  <Footer />
-                </main>
-              </SmoothScroll>
-            </>
-        </div>
-      )}
-    </div>
-  );
-};
-
-export default BakeryApp;
+const photo = (id, width=900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
+const products = [
+ {id:1,name:'Noir chocolate gâteau',category:'Celebration cakes',price:2400,image:'photo-1578985545062-69928b1d9587',note:'Dark chocolate · vanilla cream',description:'Layers of chocolate sponge, silky ganache and a delicate vanilla cream. A quietly dramatic centrepiece.',tag:'Signature',allergens:'Wheat, dairy, eggs',sizes:['500 g','1 kg']},
+ {id:2,name:'Strawberry cloud',category:'Celebration cakes',price:2200,image:'photo-1464305795204-6f5bbfc7fb81',note:'Strawberry · whipped cream',description:'A light sponge layered with strawberry compote and whipped vanilla cream, finished with fresh berries.',tag:'Seasonal',allergens:'Wheat, dairy, eggs',sizes:['500 g','1 kg']},
+ {id:3,name:'Midnight cocoa cupcake',category:'Petite desserts',price:680,image:'photo-1576618148400-f54bed99fcfd',note:'Chocolate · soft buttercream',description:'Four little chocolate cakes with a generous swirl of buttercream. Made for sharing, or keeping.',tag:'Box of four',allergens:'Wheat, dairy, eggs',sizes:['4 pieces','8 pieces']},
+ {id:4,name:'Parisian macarons',category:'Petite desserts',price:950,image:'photo-1569864358642-9d1684040f43',note:'Almond · assorted ganaches',description:'Delicate almond shells with a selection of chocolate, vanilla and fruit fillings, presented in a keepsake box.',tag:'Gift favourite',allergens:'Almonds, dairy, eggs',sizes:['6 pieces','12 pieces']},
+ {id:5,name:'Butter croissant',category:'Viennoiserie',price:320,image:'photo-1555507036-ab1f4038808a',note:'Cultured butter · golden layers',description:'A golden, crisp shell with a soft, open centre. An invitation to make a little more of your morning.',tag:'Morning ritual',allergens:'Wheat, dairy, eggs',sizes:['1 piece','2 pieces']},
+ {id:6,name:'Cinnamon morning bun',category:'Viennoiserie',price:380,image:'photo-1509365465985-25d11c17e812',note:'Cinnamon · brown sugar',description:'Soft rolled dough wrapped around cinnamon sugar and finished with a light glaze.',tag:'Slow mornings',allergens:'Wheat, dairy, eggs',sizes:['1 piece','2 pieces']},
+ {id:7,name:'Chocolate chunk cookies',category:'Cookies & breads',price:720,image:'photo-1499636136210-6f4ee915583e',note:'Dark chocolate · sea salt',description:'Golden edges, a tender centre and generous pieces of dark chocolate. Finished with a little sea salt.',tag:'Box of six',allergens:'Wheat, dairy, eggs',sizes:['6 pieces','12 pieces']},
+ {id:8,name:'Country sourdough',category:'Cookies & breads',price:540,image:'photo-1509440159596-0249088772ff',note:'Golden crust · gentle tang',description:'A beautifully crusted country loaf with a soft, textured interior. Slice generously and serve with butter.',tag:'The daily loaf',allergens:'Wheat',sizes:['1 loaf','2 loaves']},
+];
+const money = n => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);
+const tomorrow = () => {const d=new Date();d.setDate(d.getDate()+1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+function Dialog({children,onClose,label,drawer=false}) {
+ const ref=useRef(null); const closeRef=useRef(onClose);
+ useEffect(()=>{closeRef.current=onClose;},[onClose]);
+ useEffect(()=>{const previous=document.activeElement;ref.current?.focus();const key=e=>{if(e.key==='Escape')closeRef.current();if(e.key==='Tab'){const els=ref.current?.querySelectorAll('button,a,input,select,textarea,[tabindex="0"]');const list=[...els].filter(el=>!el.disabled);if(!list.length)return;if(e.shiftKey&&document.activeElement===list[0]){e.preventDefault();list.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===list.at(-1)){e.preventDefault();list[0].focus();}}};document.addEventListener('keydown',key);return()=>{document.removeEventListener('keydown',key);previous?.focus();};},[]);
+ return <motion.div className="overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={onClose}><motion.div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={label} className={drawer?'dialog drawer':'dialog'} initial={drawer?{x:80}:{y:30,scale:.97}} animate={{x:0,y:0,scale:1}} onClick={e=>e.stopPropagation()}><button className="close icon" onClick={onClose} aria-label="Close dialog"><X/></button>{children}</motion.div></motion.div>;
+}
+export default function App(){
+ const [loading,setLoading]=useState(true),[nav,setNav]=useState(false),[selected,setSelected]=useState(null),[size,setSize]=useState(0),[bag,setBag]=useState(false),[step,setStep]=useState(0),[offer,setOffer]=useState(false),[toast,setToast]=useState(''),[category,setCategory]=useState('All creations'),[query,setQuery]=useState(''),[sort,setSort]=useState('curated'),[code,setCode]=useState(''),[discount,setDiscount]=useState(false),[codeError,setCodeError]=useState('');
+ const [cart,setCart]=useState(()=>{try{const c=JSON.parse(localStorage.getItem('merak-bag')||'[]');return Array.isArray(c)?c.filter(i=>products.some(p=>p.id===i.productId)&&Number.isFinite(i.price)&&i.qty>0):[];}catch{return [];}});
+ const [delivery,setDelivery]=useState({name:'',email:'',address:'',city:'Mumbai',pin:'',date:tomorrow(),slot:'10:00 – 13:00',note:''});
+ useEffect(()=>{const t=setTimeout(()=>setLoading(false),1800);const o=setTimeout(()=>{if(!sessionStorage.getItem('merak-offer'))setOffer(true);},14000);return()=>{clearTimeout(t);clearTimeout(o);};},[]);
+ useEffect(()=>{localStorage.setItem('merak-bag',JSON.stringify(cart));},[cart]);
+ useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(''),3000);return()=>clearTimeout(t);},[toast]);
+ useEffect(()=>{document.body.style.overflow=(bag||selected||(offer&&!loading))?'hidden':'';return()=>{document.body.style.overflow='';};},[bag,selected,offer,loading]);
+ const closeOffer=()=>{setOffer(false);sessionStorage.setItem('merak-offer','seen');};
+ const count=cart.reduce((n,i)=>n+i.qty,0),subtotal=cart.reduce((n,i)=>n+i.qty*i.price,0),saving=discount?Math.round(subtotal*.1):0,shipping=subtotal>=2500||!subtotal?0:150,total=subtotal-saving+shipping;
+ const add=()=>{const key=`${selected.id}-${size}`;setCart(c=>c.some(i=>i.key===key)?c.map(i=>i.key===key?{...i,qty:i.qty+1}:i):[...c,{key,productId:selected.id,name:selected.name,portion:selected.sizes[size],image:selected.image,price:selected.price*(size+1),qty:1}]);setSelected(null);setToast('A little pleasure, added to your bag.');};
+ const filtered=products.filter(p=>(category==='All creations'||p.category===category)&&`${p.name} ${p.note}`.toLowerCase().includes(query.toLowerCase())).sort((a,b)=>sort==='low'?a.price-b.price:sort==='high'?b.price-a.price:a.id-b.id);
+ const openBag=()=>{setStep(0);setBag(true);};
+ return <div className="merak"><AnimatePresence>{loading&&<motion.div className="loader" exit={{y:'-100%'}} transition={{duration:.7,ease:[.76,0,.24,1]}}><span className="wordmark">merak</span><p>A little art. A little indulgence.</p><div className="loading-line"/></motion.div>}</AnimatePresence>
+ <div className="announcement"><span>Complimentary delivery on selections above ₹2,500</span><button onClick={()=>setOffer(true)}>Discover your welcome gift <ArrowUpRight size={12}/></button></div>
+ <header><a href="#" className="wordmark" aria-label="merak home">merak<span>PÂTISSERIE & EVERYDAY PLEASURES</span></a><nav className={nav?'nav open':'nav'}><a href="#collection" onClick={()=>setNav(false)}>The collection</a><a href="#ritual" onClick={()=>setNav(false)}>Our philosophy</a><a href="#gifting" onClick={()=>setNav(false)}>The art of gifting</a></nav><div className="header-actions"><a className="icon" href="#collection" aria-label="Explore collection"><Search size={19}/></a><button className="icon bag-button" onClick={openBag} aria-label={`Open bag, ${count} items`}><ShoppingBag size={19}/><span>{count}</span></button><button className="icon mobile-menu" onClick={()=>setNav(!nav)} aria-label="Toggle navigation" aria-expanded={nav}>{nav?<X/>:<Menu/>}</button></div></header>
+ <main><section className="hero"><img className="hero-photo" src={photo('photo-1578985545062-69928b1d9587',2000)} alt="Chocolate celebration cake with berries"/><div className="hero-shade"/><motion.div className="hero-copy" initial={{opacity:0,y:35}} animate={!loading?{opacity:1,y:0}:{}} transition={{duration:1,delay:.2}}><p className="eyebrow">For the beautifully unhurried</p><h1>Some moments<br/>deserve <em>merak.</em></h1><p>Considered ingredients. Beautifully made.<br/>Extraordinary pleasures for your everyday rituals.</p><a className="button cream" href="#collection">Explore the collection <ArrowUpRight size={18}/></a></motion.div><div className="hero-bottom"><span>CELEBRATIONS, LARGE & SMALL</span><span>SCROLL TO SAVOUR <ArrowRight size={13}/></span></div><span className="hero-number">01 / THE ART OF INDULGENCE</span></section>
+ <div className="service-strip">{[[Package,'Thoughtfully presented'],[Clock,'Prepared for your occasion'],[Truck,'Scheduled delivery'],[Gift,'Made for giving']].map(([Icon,t])=><span key={t}><Icon size={19}/>{t}</span>)}</div>
+ <section className="intro" id="ritual"><p className="eyebrow">The merak philosophy</p><h2>Not simply something sweet.<br/><em>Something to remember.</em></h2><p>That first quiet sip. A table full of familiar faces. A gift that says everything.<br/>We imagine our creations around the moments that make a life feel full.</p><div className="small-rule"/></section>
+ <section className="collection section" id="collection"><div className="section-heading"><div><p className="eyebrow">Crafted to be savoured</p><h2>The <em>collection.</em></h2></div><p>From a morning ritual to a magnificent celebration.<br/>Find your next little pleasure.</p></div><div className="catalog-tools"><div className="filters">{['All creations',...new Set(products.map(p=>p.category))].map(c=><button className={category===c?'active':''} key={c} onClick={()=>setCategory(c)}>{c}</button>)}</div><div className="search-sort"><label className="search"><Search size={16}/><input aria-label="Search the collection" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Find your favourite"/></label><select aria-label="Sort collection" value={sort} onChange={e=>setSort(e.target.value)}><option value="curated">Our selection</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div></div><div className="products">{filtered.map(p=><motion.button key={p.id} className="product" onClick={()=>{setSelected(p);setSize(0);}} initial={{opacity:0,y:25}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.6}}><div className="product-image"><img src={photo(p.image)} alt={p.name} loading="lazy"/><span className="tag">{p.tag}</span><span className="product-add"><Plus size={20}/></span></div><div className="product-meta"><span>{p.category}</span><span>{money(p.price)}</span></div><h3>{p.name}</h3><p>{p.note}</p></motion.button>)}</div>{!filtered.length&&<div className="empty"><Search/><h3>No creations found.</h3><button onClick={()=>{setQuery('');setCategory('All creations');}}>Explore the full collection</button></div>}</section>
+ <section className="gifting" id="gifting"><div className="gift-photo"><img src={photo('photo-1569864358642-9d1684040f43')} alt="An assortment of delicate macarons" loading="lazy"/></div><div className="gift-copy"><Gift size={30} strokeWidth={1}/><p className="eyebrow">The art of giving</p><h2>A thoughtful gesture.<br/><em>A lasting impression.</em></h2><p>Beautiful little creations, ready for the people who matter. Add a personal note at checkout and make the moment entirely theirs.</p><a className="button dark" href="#collection" onClick={()=>setCategory('Petite desserts')}>Discover gifting <ArrowUpRight size={17}/></a><span className="gift-footnote">A personal message, with every selection.</span></div></section>
+ <section className="section occasion"><p className="eyebrow">An invitation to indulge</p><h2>Your first taste of <em>merak.</em></h2><p>Enjoy 10% off your first selection with MERAK10.<br/>A small welcome to a world of considered pleasures.</p><button className="button outline" onClick={()=>{setDiscount(true);setCode('MERAK10');setToast('MERAK10 applied. Your welcome benefit is ready.');}}>Apply welcome benefit <ArrowRight size={17}/></button><small>Demo offer · 10% off products · Delivery excluded · One code per bag</small></section>
+ <section className="section faq"><div><p className="eyebrow">A few considered details</p><h2>Before your<br/><em>first bite.</em></h2></div><div>{[['When can I schedule delivery?','The demonstration checkout offers delivery from tomorrow, with morning, afternoon and evening windows. No real delivery is booked.'],['Can I include a gift message?','Yes. Add a personal message during checkout. It will appear in your order review.'],['What about allergens?','Each product lists its sample allergens. This is a fictional storefront; specifications are illustrative and should not be used for a real dietary decision.'],['Is this a real store?','merak is an ecommerce portfolio concept by Deep Prakash Agre. You can explore the complete shopping journey, including a simulated order confirmation. No payments or orders are sent.']].map(([q,a])=><details key={q}><summary>{q}<ChevronDown size={17}/></summary><p>{a}</p></details>)}</div></section>
+ </main><footer><div className="footer-top"><div><a className="wordmark" href="#">merak</a><p>For moments worth savouring.</p></div><div><p className="eyebrow">Explore</p><a href="#collection">The collection</a><a href="#gifting">Gifting</a><a href="#ritual">Our philosophy</a></div><div><p className="eyebrow">The creator</p><p>Designed & developed by Deep Prakash Agre</p><div className="socials"><a href="https://github.com/DeepAgre" aria-label="GitHub"><Github/></a><a href="https://www.linkedin.com/in/deep-agre-62328632a/" aria-label="LinkedIn"><Linkedin/></a><a href="/Deep_Prakash_Agre_Resume.pdf" aria-label="View resume"><FileText/></a><a href="mailto:deepagre1234@gmail.com" aria-label="Email Deep"><Mail/></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} merak concept</span><span>Fictional portfolio store · No real orders or payments</span><a href="/Deep_Prakash_Agre_Resume.pdf">View resume <ArrowUpRight size={12}/></a></div></footer>
+ <AnimatePresence>{toast&&<motion.div role="status" className="toast" initial={{y:30,opacity:0}} animate={{y:0,opacity:1}} exit={{opacity:0}}><Check size={17}/>{toast}</motion.div>}</AnimatePresence>
+ <AnimatePresence>{selected&&<Dialog label={selected.name} onClose={()=>setSelected(null)}><div className="product-detail"><img src={photo(selected.image)} alt={selected.name}/><div className="detail-copy"><p className="eyebrow">{selected.category}</p><h2>{selected.name}</h2><p>{selected.description}</p><p className="allergens">Contains: {selected.allergens}</p><label>Choose your selection</label><div className="sizes">{selected.sizes.map((s,i)=><button className={size===i?'active':''} onClick={()=>setSize(i)} key={s}>{s}</button>)}</div><div className="detail-price">{money(selected.price*(size+1))}</div><button className="button dark" onClick={add}>Add to bag <ShoppingBag size={17}/></button><p className="detail-note"><Truck size={15}/> Complimentary delivery above ₹2,500</p></div></div></Dialog>}</AnimatePresence>
+ <AnimatePresence>{offer&&!selected&&!bag&&!loading&&<Dialog label="Your merak welcome benefit" onClose={closeOffer}><div className="offer-content"><Gift size={34} strokeWidth={1}/><p className="eyebrow">A little something, for you</p><h2>Your first<br/><em>merak moment.</em></h2><p>Enjoy 10% off your first selection.<br/>A beautiful beginning, on us.</p><div className="offer-code">MERAK10</div><button className="button dark" onClick={()=>{setDiscount(true);setCode('MERAK10');closeOffer();setToast('Welcome benefit applied to your bag.');}}>Accept your welcome benefit <ArrowRight size={16}/></button><small>Demo offer. Products only. One code per bag.</small><button className="text-button" onClick={closeOffer}>Perhaps later</button></div></Dialog>}</AnimatePresence>
+ <AnimatePresence>{bag&&<Dialog drawer label="Your shopping bag and checkout" onClose={()=>setBag(false)}><div className="drawer-content"><p className="eyebrow">Your merak moment</p><h2>{['The bag.','Delivery details.','One last look.','Beautifully chosen.'][step]}</h2>{step<3&&<div className="steps">{['Bag','Delivery','Review'].map((s,i)=><span className={step===i?'active':''} key={s}>{i+1} / {s}</span>)}</div>}
+ {step===0&&<>{!cart.length?<div className="empty"><ShoppingBag size={35}/><h3>A little room for indulgence.</h3><p>Your bag is waiting for something lovely.</p><button className="button dark" onClick={()=>{setBag(false);document.getElementById('collection').scrollIntoView({behavior:'smooth'});}}>Explore the collection <ArrowRight size={17}/></button></div>:<><p className="shipping-note"><Truck size={16}/>{subtotal>=2500?'Your selection includes complimentary delivery.':`${money(2500-subtotal)} away from complimentary delivery.`}</p>{cart.map(i=><div className="bag-item" key={i.key}><img src={photo(i.image,250)} alt={i.name}/><div><h3>{i.name}</h3><p>{i.portion} · {money(i.price)}</p><div className="quantity"><button aria-label={`Reduce ${i.name}`} onClick={()=>setCart(c=>c.map(x=>x.key===i.key?{...x,qty:x.qty-1}:x).filter(x=>x.qty>0))}><Minus size={13}/></button><span>{i.qty}</span><button aria-label={`Increase ${i.name}`} onClick={()=>setCart(c=>c.map(x=>x.key===i.key?{...x,qty:x.qty+1}:x))}><Plus size={13}/></button><button className="remove" onClick={()=>setCart(c=>c.filter(x=>x.key!==i.key))}>Remove</button></div></div></div>)}<form className="promo" onSubmit={e=>{e.preventDefault();const ok=code.trim().toUpperCase()==='MERAK10';setDiscount(ok);setCodeError(ok?'Welcome benefit applied.':'Please enter MERAK10 for the welcome benefit.');}}><input aria-label="Offer code" placeholder="Your invitation code" value={code} onChange={e=>setCode(e.target.value)}/><button>Apply</button></form><p role="status" className="code-feedback">{codeError}</p><div className="totals"><p><span>Subtotal</span>{money(subtotal)}</p>{discount&&<p><span>Welcome benefit · 10%</span>−{money(saving)}</p>}<p><span>Delivery</span>{shipping?money(shipping):'Complimentary'}</p><strong><span>Total</span>{money(total)}</strong></div><button className="button dark full" onClick={()=>setStep(1)}>Arrange delivery <ArrowRight size={17}/></button><small className="demo-note"><ShieldCheck size={14}/> Portfolio demo. No payment will be taken.</small></>}</>}
+ {step===1&&<form className="delivery-form" onSubmit={e=>{e.preventDefault();setStep(2);}}><p className="muted">Try the delivery experience with sample details. This information stays in this page and is never sent.</p>{[['name','Full name','text'],['email','Email address','email'],['address','Delivery address','text'],['city','City','text'],['pin','Postal code','text']].map(([key,label,type])=><label key={key}>{label}<input required type={type} value={delivery[key]} pattern={key==='pin'?'[0-9]{6}':undefined} maxLength={key==='pin'?6:160} onChange={e=>setDelivery({...delivery,[key]:e.target.value})}/></label>)}<div className="form-row"><label>Delivery date<input required type="date" min={tomorrow()} value={delivery.date} onChange={e=>setDelivery({...delivery,date:e.target.value})}/></label><label>Preferred window<select value={delivery.slot} onChange={e=>setDelivery({...delivery,slot:e.target.value})}><option>10:00 – 13:00</option><option>13:00 – 17:00</option><option>17:00 – 20:00</option></select></label></div><label>A personal message, if you wish<textarea maxLength={240} value={delivery.note} onChange={e=>setDelivery({...delivery,note:e.target.value})} placeholder="A little note for someone special…"/></label><button className="button dark full">Review your selection <ArrowRight size={17}/></button><button type="button" className="text-button" onClick={()=>setStep(0)}>Back to bag</button></form>}
+ {step===2&&<div className="review"><p className="eyebrow">Your selection</p>{cart.map(i=><p className="review-line" key={i.key}><span>{i.qty} × {i.name}<small>{i.portion}</small></span>{money(i.price*i.qty)}</p>)}<div className="address"><MapPin size={20}/><div><h3>{delivery.name}</h3><p>{delivery.address}, {delivery.city} {delivery.pin}</p><p>{delivery.email}</p><p>{delivery.date} · {delivery.slot}</p>{delivery.note&&<p>Gift note: {delivery.note}</p>}</div></div><div className="totals"><p><span>Delivery</span>{shipping?money(shipping):'Complimentary'}</p>{discount&&<p><span>Welcome benefit</span>−{money(saving)}</p>}<strong><span>Total</span>{money(total)}</strong></div><p className="muted">This completes a simulated order. Nothing is sent to a bakery and no payment is collected.</p><button className="button dark full" onClick={()=>{setStep(3);setCart([]);}}>Complete demo order <Check size={17}/></button><button className="text-button" onClick={()=>setStep(1)}>Edit delivery details</button></div>}
+ {step===3&&<div className="confirmation"><span className="confirmation-icon"><Check size={32}/></span><h3>A moment, made yours.</h3><p>Your demonstration order is complete. Thank you for exploring the merak experience.</p><p className="muted">No real order was placed or payment taken. Your delivery details have not been sent.</p><button className="button dark" onClick={()=>{setBag(false);setDelivery({name:'',email:'',address:'',city:'Mumbai',pin:'',date:tomorrow(),slot:'10:00 – 13:00',note:''});}}>Continue exploring <ArrowRight size={17}/></button></div>}
+ </div></Dialog>}</AnimatePresence></div>;
+}
