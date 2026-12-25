@@ -64,11 +64,15 @@ No API keys or environment variables are required for the demo.
 src/
   App.jsx              Storefront, catalog, bag, and demo checkout
   BusinessContact.jsx  Business enquiry section
+  Logo.jsx             Brand mark and wordmark
+  HeroVideo.jsx        Muted looping hero video
   merak.css            Visual design and responsive layouts
   index.css            Base stylesheet and Tailwind entry
   main.jsx             React entry point
 public/
-  merak-mark.svg       Brand favicon
+  merak-mark.svg       Brand mark and favicon
+  hero-cake.mp4        Hero background video (muted, no controls)
+  hero-poster.jpg      Hero video poster image
   Deep_Prakash_Agre_Resume.pdf
 index.html             Page title and sharing metadata
 ```
