@@ -16,23 +16,25 @@ Potential project scope includes responsive design, product catalogs, payment in
 
 ## Pages
 
-The site is a single-page app with five client-side routes. A small custom router uses the browser History API instead of a routing library.
+The site is a single-page app with five main routes, product pages under `/collection/:slug`, and a 404 page. A small custom router uses the browser History API instead of a routing library. Each route sets its own title, description and sharing metadata.
 
 | Route | Contents |
 | --- | --- |
 | `/` | Hero video and headline, service strip, three featured products, sample reviews |
-| `/collection` | Eight sample products with category filters, search, sorting, product dialog, and bag |
+| `/collection` | Eight sample products with category filters, search, sorting, and bag |
+| `/collection/:slug` | Product page with description, allergens, portion selection, and add to bag |
+| other paths | 404 page with a link back to the collection |
 | `/philosophy` | Brand story and FAQ |
 | `/gifting` | Gift copy, wavy-clipped macaron photo, and a gift call to action |
 | `/work-with-me` | Services and contact card for website projects |
 
-A full-screen pink cover plays during route changes. A welcome offer popup (`MERAK10`, 10% off) appears after the first scroll. Unknown paths go to `/`.
+A full-screen pink cover plays during route changes. A welcome offer popup (`MERAK10`, 10% off) appears after the first scroll. Unknown paths show a 404 page and keep their address.
 
 ## The experience
 
 - Eight sample products across celebration cakes, petite desserts, viennoiserie, cookies, and breads.
 - Category browsing, text search, and price sorting.
-- Product popups with portion selection and sample allergen information.
+- Product pages with portion selection and sample allergen information.
 - Shopping bag with quantity controls and local browser persistence.
 - Welcome offer `MERAK10`, with transparent discount and delivery calculations.
 - Delivery date and time selection, gift notes, order review, and simulated confirmation.
@@ -76,12 +78,15 @@ No API keys or environment variables are required for the demo. The app does not
 
 ```text
 src/
-  App.jsx              Storefront, catalog, bag, demo checkout, and all five routes
-  BusinessContact.jsx  Work-with-me section
-  Logo.jsx             Brand mark and wordmark
-  HeroVideo.jsx        Muted looping hero video
-  router.jsx           Link component for client-side navigation
-  router-context.js    Router context and path helper
+  App.jsx              App shell: routing, page cover, dialogs, and shared state
+  pages/               Home, Collection, Product, Philosophy, Gifting, WorkWithMe, NotFound
+  sections/            Hero, ServiceStrip, Featured, Reviews, Faq, Intro, Gifting, BusinessContact
+  components/          Header, Footer, Ribbon, ProductCard, Dialog, BagDrawer, OfferDialog,
+                       PageCover, Loader, Toast, Wave, Logo, HeroVideo
+  hooks/               useCart, useCheckout, useCollectionFilters, useLoader,
+                       useWelcomeOffer, usePageMeta, useBodyScrollLock, useHeroFit
+  data/                products, offers, reviews, faqs, pages (route titles and metadata)
+  lib/                 router, router-context, format, media, device helpers
   merak.css            Visual design, motion, and responsive layouts
   index.css            Tailwind entry and font theme variables
   main.jsx             React entry point
@@ -94,7 +99,7 @@ vercel.json            Rewrites every path to index.html for deep links
 index.html             Page title and sharing metadata
 ```
 
-Product content is defined in the `products` array in `src/App.jsx`. The same file holds the demo offer and delivery calculations. Adjust styling in `src/merak.css` and work-with-me copy in `src/BusinessContact.jsx`.
+Product content is defined in `src/data/products.js` behind `getProducts()`, `getProduct(slug)`, `getCategories()` and `getFeaturedProducts()`, so a CMS can replace the local data later. Offers, reviews, FAQs and page metadata live in `src/data/`. Adjust styling in `src/merak.css` and work-with-me copy in `src/sections/BusinessContact.jsx`.
 
 ## Deployment
 

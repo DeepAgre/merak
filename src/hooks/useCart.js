@@ -1,0 +1,65 @@
+import { useEffect, useState } from 'react';
+import { getProducts } from '../data/products';
+
+const STORAGE_KEY = 'merak-bag';
+
+const loadCart = () => {
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    const products = getProducts();
+    return Array.isArray(stored)
+      ? stored.filter((item) => products.some((p) => p.id === item.productId) && Number.isFinite(item.price) && item.qty > 0)
+      : [];
+  } catch {
+    return [];
+  }
+};
+
+export default function useCart() {
+  const [cart, setCart] = useState(loadCart);
+  const [code, setCode] = useState('');
+  const [discount, setDiscount] = useState(false);
+  const [codeError, setCodeError] = useState('');
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+  }, [cart]);
+
+  const count = cart.reduce((n, i) => n + i.qty, 0);
+  const subtotal = cart.reduce((n, i) => n + i.qty * i.price, 0);
+  const saving = discount ? Math.round(subtotal * 0.1) : 0;
+  const shipping = subtotal >= 2500 || !subtotal ? 0 : 150;
+  const total = subtotal - saving + shipping;
+
+  const addToCart = (product, sizeIndex) => {
+    const key = `${product.id}-${sizeIndex}`;
+    const price = product.price * (sizeIndex + 1);
+    setCart((current) => (
+      current.some((item) => item.key === key)
+        ? current.map((item) => (item.key === key ? { ...item, qty: item.qty + 1 } : item))
+        : [...current, { key, productId: product.id, name: product.name, portion: product.sizes[sizeIndex], image: product.image, price, qty: 1 }]
+    ));
+  };
+
+  const changeQty = (key, delta) => {
+    setCart((current) => current.map((item) => (item.key === key ? { ...item, qty: item.qty + delta } : item)).filter((item) => item.qty > 0));
+  };
+
+  const removeItem = (key) => setCart((current) => current.filter((item) => item.key !== key));
+
+  const clearCart = () => setCart([]);
+
+  const applyCode = (event) => {
+    event.preventDefault();
+    const ok = code.trim().toUpperCase() === 'MERAK10';
+    setDiscount(ok);
+    setCodeError(ok ? 'Welcome benefit applied.' : 'Please enter MERAK10 for the welcome benefit.');
+  };
+
+  const acceptBenefit = () => {
+    setDiscount(true);
+    setCode('MERAK10');
+  };
+
+  return { cart, count, subtotal, saving, shipping, total, code, setCode, codeError, applyCode, addToCart, changeQty, removeItem, clearCart, acceptBenefit };
+}

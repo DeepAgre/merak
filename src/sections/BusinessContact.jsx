@@ -20,7 +20,7 @@ export default function BusinessContact() {
       <div className="business-inner">
         <div className="business-lead">
           <p className="eyebrow">Work with the maker</p>
-          <h2 id="business-heading">Need a website like this?<br /><em>I can build yours.</em></h2>
+          <h1 id="business-heading">Need a website like this?<br /><em>I can build yours.</em></h1>
           <p>I’m Deep Prakash Agre, the designer and developer behind merak. I build ecommerce stores and business websites that look premium, load fast and turn visitors into buyers.</p>
           <ul className="business-services">
             {services.map((service) => (
