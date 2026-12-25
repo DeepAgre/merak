@@ -1,8 +1,8 @@
 # merak
 
-**A premium patisserie storefront, designed around the moments worth savouring.**
+**A premium patisserie storefront concept, built around the moments worth savouring.**
 
-merak is an ecommerce portfolio project by **Deep Prakash Agre**. It combines an editorial visual identity with an interactive shopping journey, from discovering a product to reviewing delivery details and completing a simulated order.
+merak is an ecommerce portfolio project by **Deep Prakash Agre**. It pairs a pink editorial look with a full demo shopping journey: browse the collection, choose a portion, fill a bag, apply a welcome offer, and finish a simulated checkout.
 
 [Live demo](https://merak-by-deep.vercel.app) · [Explore the code](https://github.com/DeepAgre/merak) · [Contact Deep](mailto:deepagre1234@gmail.com) · [LinkedIn](https://www.linkedin.com/in/deep-agre-62328632a/)
 
@@ -14,29 +14,43 @@ Potential project scope includes responsive design, product catalogs, payment in
 
 **Tell me about your business:** [deepagre1234@gmail.com](mailto:deepagre1234@gmail.com?subject=Ecommerce%20website%20enquiry)
 
+## Pages
+
+The site is a single-page app with five client-side routes. A small custom router uses the browser History API instead of a routing library.
+
+| Route | Contents |
+| --- | --- |
+| `/` | Hero video and headline, service strip, three featured products, sample reviews |
+| `/collection` | Eight sample products with category filters, search, sorting, product dialog, and bag |
+| `/philosophy` | Brand story and FAQ |
+| `/gifting` | Gift copy, wavy-clipped macaron photo, and a gift call to action |
+| `/work-with-me` | Services and contact card for website projects |
+
+A full-screen pink cover plays during route changes. A welcome offer popup (`MERAK10`, 10% off) appears after the first scroll. Unknown paths go to `/`.
+
 ## The experience
 
-- Eight distinct products across celebration cakes, petite desserts, viennoiserie, cookies, and breads.
+- Eight sample products across celebration cakes, petite desserts, viennoiserie, cookies, and breads.
 - Category browsing, text search, and price sorting.
 - Product popups with portion selection and sample allergen information.
 - Shopping bag with quantity controls and local browser persistence.
 - Welcome offer `MERAK10`, with transparent discount and delivery calculations.
 - Delivery date and time selection, gift notes, order review, and simulated confirmation.
-- Responsive desktop and mobile layouts, loading animation, hover transitions, and reduced-motion styling.
-- Keyboard-focus handling and Escape-to-close dialogs.
-- Creator links, downloadable resume, and a business enquiry section.
+- Responsive desktop and mobile layouts, initial loader, page transition, hover and scroll motion, and reduced-motion styling.
+- Keyboard focus handling and Escape-to-close dialogs.
+- Creator links, downloadable resume, and a work-with-me section.
 
 ## Demo boundaries
 
 This repository is a fictional storefront, not an operating bakery. Checkout does not send orders, collect payments, or reserve deliveries. Product specifications, prices, offers, and delivery windows are illustrative.
 
-The bag is stored in `localStorage` under `merak-bag`. Offer dismissal is stored in `sessionStorage`. Delivery form values remain in page memory and are not sent to a backend. Use sample details when trying the checkout. Product images and fonts load from external providers.
+The bag is stored in `localStorage` under `merak-bag`. Offer dismissal is stored in `sessionStorage`. Delivery form values stay in page memory and are not sent to a backend. Use sample details when you try the checkout. Product images and fonts load from external providers.
 
 Real commerce would require server-side pricing and validation, a merchant payment integration, verified payment webhooks, persistent orders, inventory, fulfilment workflows, and appropriate business policies.
 
 ## Technology
 
-React 19, Vite 6, Framer Motion, Lucide icons, and CSS. Tailwind CSS is available through the Vite integration. The app is deployed on Vercel.
+React 19, Vite 6, Framer Motion, Lucide icons, and hand-written CSS. Tailwind CSS v4 runs through the Vite plugin for the font theme variables. `lenis` is installed for the smooth-scroll work in later phases and is not used yet. The app is deployed on Vercel.
 
 ## Run locally
 
@@ -49,7 +63,7 @@ npm ci
 npm run dev
 ```
 
-No API keys or environment variables are required for the demo.
+No API keys or environment variables are required for the demo. The app does not read any `VITE_` variable.
 
 | Command | Purpose |
 | --- | --- |
@@ -62,32 +76,37 @@ No API keys or environment variables are required for the demo.
 
 ```text
 src/
-  App.jsx              Storefront, catalog, bag, and demo checkout
-  BusinessContact.jsx  Business enquiry section
+  App.jsx              Storefront, catalog, bag, demo checkout, and all five routes
+  BusinessContact.jsx  Work-with-me section
   Logo.jsx             Brand mark and wordmark
   HeroVideo.jsx        Muted looping hero video
-  merak.css            Visual design and responsive layouts
-  index.css            Base stylesheet and Tailwind entry
+  router.jsx           Link component for client-side navigation
+  router-context.js    Router context and path helper
+  merak.css            Visual design, motion, and responsive layouts
+  index.css            Tailwind entry and font theme variables
   main.jsx             React entry point
 public/
   merak-mark.svg       Brand mark and favicon
   hero-cake.mp4        Hero background video (muted, no controls)
   hero-poster.jpg      Hero video poster image
   Deep_Prakash_Agre_Resume.pdf
+vercel.json            Rewrites every path to index.html for deep links
 index.html             Page title and sharing metadata
 ```
 
-Product content is defined in the `products` array in `src/App.jsx`. The same file contains the demo offer and delivery calculations. Adjust styling in `src/merak.css` and enquiry copy in `src/BusinessContact.jsx`.
+Product content is defined in the `products` array in `src/App.jsx`. The same file holds the demo offer and delivery calculations. Adjust styling in `src/merak.css` and work-with-me copy in `src/BusinessContact.jsx`.
 
 ## Deployment
 
 Import this repository into Vercel using the Vite preset. Set the build command to `npm run build` and the output directory to `dist`. The production branch is `main`.
 
-Before releasing changes, run the build and lint checks and exercise product selection, bag updates, discount application, and checkout at desktop and mobile widths.
+`vercel.json` rewrites every path to `index.html`, so direct links such as `/collection` and `/gifting` open the app instead of a 404. Static files in `public/` and `dist/` are still served first.
+
+Before releasing changes, run the build and lint checks and try product selection, bag updates, discount application, and checkout at desktop and mobile widths.
 
 ## Design and media
 
-The interface uses warm ivory, espresso, and muted gold, paired with Cormorant Garamond and DM Sans. Product photography is served from Unsplash; fonts are served from Google Fonts. External images and fonts remain subject to their respective providers’ terms.
+The interface uses pink `#ff8fab`, blush `#ffe1ea`, porcelain `#fff6f8`, and deep berry `#3a1d23`, with Fraunces for headings, Jost for body text, and Bodoni Moda for the hero word. Corners are square and text is never italic. Product photography is served from Unsplash; fonts are served from Google Fonts. External images and fonts remain subject to their respective providers' terms.
 
 ## Author
 

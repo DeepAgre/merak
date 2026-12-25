@@ -305,7 +305,7 @@ export default function App() {
           <div className={`reviews-track${r ? ' is-lower' : ''}`} key={r}>
             <div className="reviews-marquee">
               {[...row, ...row].map(([name, text], i) => (
-                <article className={`review-card${i >= row.length ? ' is-clone' : ''}`} key={`${name}-${i}`} aria-hidden={i >= row.length || undefined}>
+                <article className="review-card" key={`${name}-${i}`} aria-hidden={i >= row.length || undefined}>
                   <span className={`review-avatar ${reviewTones[(i % row.length) % reviewTones.length]}`} aria-hidden="true">{name[0]}</span>
                   <div className="review-body">
                     <p className="review-meta"><strong>{name}</strong><span className="review-stars" role="img" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, k) => <Star key={k} size={12} fill="currentColor" strokeWidth={0} aria-hidden="true" />)}</span></p>
