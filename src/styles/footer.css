@@ -1,0 +1,185 @@
+footer {
+  position: relative;
+  background: var(--berry);
+  color: var(--cream);
+  padding: var(--space-10) var(--gutter) var(--space-5);
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  top: var(--space-5);
+  left: var(--gutter);
+  right: var(--gutter);
+  height: 12px;
+  background: radial-gradient(circle at 12px 0, var(--pink) 5px, transparent 5.5px) repeat-x;
+  background-size: 24px 12px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr 1.2fr;
+  gap: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+.footer-top .brand {
+  color: var(--porcelain);
+}
+
+.footer-top .brand-mark {
+  width: 48px;
+  height: 48px;
+  color: var(--cream);
+}
+
+footer .mark-frame,
+footer .mark-accent {
+  stroke: var(--pink);
+}
+
+.footer-top .wordmark {
+  font-size: 2.4rem;
+}
+
+.footer-top > div:first-child p {
+  margin-top: var(--space-4);
+  max-width: 30ch;
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: var(--footer-soft);
+}
+
+.footer-top .eyebrow {
+  margin-bottom: var(--space-4);
+  color: var(--pink);
+}
+
+.footer-top > div > a:not(.brand) {
+  display: flex;
+  width: fit-content;
+  padding: 7px 0;
+  font-size: var(--text-sm);
+  color: var(--cream);
+  transition: color var(--dur-fast), transform var(--dur-fast);
+}
+
+.footer-top > div > a:not(.brand):hover {
+  color: var(--pink);
+  transform: translateX(4px);
+}
+
+.footer-top > div:not(:first-child) p {
+  margin-top: var(--space-4);
+  max-width: 32ch;
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  color: var(--footer-soft);
+}
+
+.socials {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--footer-line);
+  border-radius: var(--radius-pill);
+  color: var(--porcelain);
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast);
+}
+
+.socials a:hover {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: var(--berry);
+  transform: translateY(-2px);
+}
+
+.socials svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.4;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-top: 1px solid var(--footer-line);
+  padding-top: var(--space-5);
+  font-size: var(--text-xs);
+  letter-spacing: 0.02em;
+  color: var(--footer-soft);
+}
+
+.footer-bottom span:nth-child(2) {
+  padding: 7px 14px;
+  border: 1px solid var(--footer-line);
+  border-radius: var(--radius-pill);
+  color: var(--blush);
+}
+
+.footer-bottom a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--pink);
+  color: var(--berry);
+  font-weight: 500;
+  transition: background var(--dur-fast);
+}
+
+.footer-bottom a:hover {
+  background: var(--porcelain);
+}
+
+@media (max-width: 1000px) {
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  .footer-top > div:first-child,
+  .footer-top > div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 650px) {
+  footer {
+    padding: var(--space-9) var(--gutter) var(--space-5);
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    padding-bottom: var(--space-6);
+  }
+
+  .footer-top > div:first-child,
+  .footer-top > div:last-child {
+    grid-column: auto;
+  }
+
+  .footer-top .wordmark {
+    font-size: 2.1rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+}

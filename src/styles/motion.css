@@ -1,0 +1,14 @@
+html { scroll-behavior: auto; scrollbar-gutter: stable; }
+.image-reveal { overflow: hidden; }
+.image-reveal img { transform-origin: center; }
+.parallax { overflow: hidden; }
+.parallax-content { position: relative; width: 100%; height: 100%; }
+.hero-media.parallax .parallax-content { min-height: 110%; }
+.hero-photo { animation: none !important; }
+.dialog { overscroll-behavior: contain; touch-action: pan-y; }
+.motion-cover { pointer-events: all; }
+.loader .loading-line { animation: none; transform-origin: left; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .reviews-track *, .marquee *, .hero-photo { animation: none !important; }
+}

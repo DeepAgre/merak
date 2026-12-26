@@ -1,0 +1,44 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.brand-mark {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  color: currentColor;
+}
+
+.mark-frame {
+  stroke: var(--pink-deep);
+}
+
+.mark-frame-inner {
+  opacity: 0.5;
+}
+
+.mark-accent {
+  stroke: var(--pink-deep);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 2.9rem;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: currentColor;
+}
+
+.wordmark small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  line-height: 1.25;
+  margin-top: var(--space-2);
+  color: currentColor;
+}

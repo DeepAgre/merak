@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import MotionEntrance from './MotionEntrance';
 import { ArrowRight, ChevronDown, Menu, Search, ShoppingBag, X } from 'lucide-react';
 import Logo from './Logo';
 import { Link } from '../lib/router';
@@ -52,7 +52,7 @@ export default function Header({ navPath, categories, featured, count, nav, setN
   return (
     <header ref={headerRef} onMouseLeave={() => setMega(false)} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMega(false); }}>
       <Logo href="/" tagline label="merak home" onClick={logoClick} />
-      <nav className={nav ? 'nav open' : 'nav'} aria-label="Main">
+      <nav data-lenis-prevent={nav ? true : undefined} className={nav ? 'nav open' : 'nav'} aria-label="Main">
         <a href="/collection" ref={triggerRef} className="nav-trigger" aria-expanded={mega} aria-controls="mega-menu" onMouseEnter={() => { if (canHover()) setMega(true); }} onFocus={() => { if (canHover()) setMega(true); }} onClick={onTriggerClick}>The collection <ChevronDown size={13} /></a>
         <div className="nav-cats" aria-label="Collection categories">
           {['All creations', ...categories].map((c) => <button key={c} onClick={() => pickCategory(c)}>{c}</button>)}
@@ -66,9 +66,9 @@ export default function Header({ navPath, categories, featured, count, nav, setN
         <button className="icon bag-button" onClick={onOpenBag} aria-label={`Open bag, ${count} items`}><ShoppingBag size={19} /><span className="bag-count">{count}</span></button>
         <button className="icon mobile-menu" onClick={() => setNav(!nav)} aria-label="Toggle navigation" aria-expanded={nav}>{nav ? <X /> : <Menu />}</button>
       </div>
-      <AnimatePresence>
+
         {mega && (
-          <motion.div id="mega-menu" className="mega" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .28, ease: [.22, 1, .36, 1] }}>
+          <MotionEntrance id="mega-menu" className="mega">
             <div className="mega-inner">
               <div className="mega-cats">
                 <p className="eyebrow">Shop by creation</p>
@@ -85,9 +85,9 @@ export default function Header({ navPath, categories, featured, count, nav, setN
                 ))}
               </div>
             </div>
-          </motion.div>
+          </MotionEntrance>
         )}
-      </AnimatePresence>
+
     </header>
   );
 }

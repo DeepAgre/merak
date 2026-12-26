@@ -1,8 +1,8 @@
 export function BrandMark({ className = '' }) {
   return (
     <svg className={`brand-mark ${className}`.trim()} viewBox="0 0 96 96" aria-hidden="true" focusable="false">
-      <rect className="mark-frame" x="3" y="3" width="90" height="90" fill="none" strokeWidth="2" />
-      <rect className="mark-frame mark-frame-inner" x="8" y="8" width="80" height="80" fill="none" strokeWidth=".8" />
+      <rect className="mark-frame" x="3" y="3" width="90" height="90" rx="26" fill="none" strokeWidth="2" />
+      <rect className="mark-frame mark-frame-inner" x="8" y="8" width="80" height="80" rx="22" fill="none" strokeWidth=".8" />
       <g fill="currentColor">
         <rect x="25" y="29" width="6.5" height="38" />
         <rect x="64.5" y="29" width="6.5" height="38" />

@@ -1,0 +1,97 @@
+:root {
+  /* brand colour */
+  --pink: #ff8fab;
+  --pink-deep: #e85d82;
+  --pink-ink: #c93f66;
+  --pink-soft: #ffc2d1;
+  --pink-mist: #ffd6e0;
+  --rose: #ff7b9d;
+  --blush: #ffe1ea;
+  --porcelain: #fff6f8;
+  --white: #ffffff;
+  --berry: #3a1d23;
+  --berry-deep: #2c1218;
+  --berry-hover: #55252f;
+  --muted: #6b4450;
+  --muted-soft: #7a4f5a;
+  --cream: #fbe4e9;
+  --line: #ffd0dc;
+  --line-soft: #ffc9d6;
+
+  /* semantic colour */
+  --surface: var(--porcelain);
+  --surface-alt: var(--blush);
+  --text: var(--berry);
+  --text-muted: var(--muted);
+  --accent: var(--pink);
+  --accent-strong: var(--pink-deep);
+  --accent-ink: var(--pink-ink);
+  --accent-text: #a62e52;
+  --focus-ring: var(--pink-deep);
+  --overlay: rgba(42, 16, 24, 0.82);
+  --header-bg: rgba(255, 246, 248, 0.92);
+  --footer-line: rgba(255, 143, 171, 0.32);
+  --footer-soft: rgba(255, 225, 234, 0.78);
+  --tag-bg: rgba(255, 246, 248, 0.92);
+
+  /* type */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Jost', 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-word: 'Bodoni Moda', 'Fraunces', Georgia, serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+  --text-4xl: clamp(2.5rem, 1.7rem + 3.2vw, 3.75rem);
+  --text-5xl: clamp(2.75rem, 1.6rem + 4.4vw, 4.25rem);
+  --leading-tight: 1.05;
+  --leading-snug: 1.2;
+  --leading-body: 1.7;
+  --tracking-wide: 0.14em;
+  --tracking-wider: 0.2em;
+
+  /* spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+  --space-9: 4rem;
+  --space-10: 5rem;
+  --space-11: 6rem;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --section-block: clamp(3.75rem, 8vw, 7rem);
+
+  /* shapes */
+  --radius-sm: 0.75rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 2rem;
+  --radius-pill: 999px;
+  --radius-arch: 50% 50% var(--radius-md) var(--radius-md) / 42% 42% var(--radius-md) var(--radius-md);
+  --radius-arch-wide: 50% 50% var(--radius-sm) var(--radius-sm) / 30% 30% var(--radius-sm) var(--radius-sm);
+
+  /* depth */
+  --shadow-soft: 0 18px 40px -26px rgba(40, 16, 22, 0.4);
+  --shadow-lift: 0 30px 60px -30px rgba(58, 29, 35, 0.45);
+  --shadow-card: 0 24px 50px -34px rgba(58, 29, 35, 0.5);
+
+  /* Motion values are installed from src/motion/tokens.js. */
+  /* layout */
+  --ribbon-h: 36px;
+  --header-h: 76px;
+  --header-offset: calc(var(--ribbon-h) + var(--header-h));
+}
+
+@media (max-width: 650px) {
+  :root {
+    --ribbon-h: 32px;
+    --header-h: 64px;
+  }
+}

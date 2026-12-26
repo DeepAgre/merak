@@ -46,13 +46,13 @@ A full-screen pink cover plays during route changes. A welcome offer popup (`MER
 
 This repository is a fictional storefront, not an operating bakery. Checkout does not send orders, collect payments, or reserve deliveries. Product specifications, prices, offers, and delivery windows are illustrative.
 
-The bag is stored in `localStorage` under `merak-bag`. Offer dismissal is stored in `sessionStorage`. Delivery form values stay in page memory and are not sent to a backend. Use sample details when you try the checkout. Product images and fonts load from external providers.
+The bag is stored in `localStorage` under `merak-bag`. Offer dismissal is stored in `sessionStorage`. Delivery form values stay in page memory and are not sent to a backend. Use sample details when you try the checkout. Product images load from Unsplash. Fonts are served from this site.
 
 Real commerce would require server-side pricing and validation, a merchant payment integration, verified payment webhooks, persistent orders, inventory, fulfilment workflows, and appropriate business policies.
 
 ## Technology
 
-React 19, Vite 6, Framer Motion, Lucide icons, and hand-written CSS. Tailwind CSS v4 runs through the Vite plugin for the font theme variables. `lenis` is installed for the smooth-scroll work in later phases and is not used yet. The app is deployed on Vercel.
+React 19, Vite 6, Framer Motion, Lucide icons, and hand-written CSS. Tailwind CSS v4 runs through the Vite plugin for base reset and font theme variables. Fraunces, Jost and Bodoni Moda are self-hosted in `public/fonts`. Lenis powers smooth scrolling; GSAP ScrollTrigger and SplitText handle reveals and route motion. See `docs/MOTION.md`. The app is deployed on Vercel.
 
 ## Run locally
 
@@ -87,10 +87,13 @@ src/
                        useWelcomeOffer, usePageMeta, useBodyScrollLock, useHeroFit
   data/                products, offers, reviews, faqs, pages (route titles and metadata)
   lib/                 router, router-context, format, media, device helpers
-  merak.css            Visual design, motion, and responsive layouts
+  styles/              Design tokens (tokens.css), base styles and fonts (base.css), and one
+                       stylesheet per component: logo, buttons, product-card, ribbon, header,
+                       footer; legacy.css holds the styles not yet moved to component files
   index.css            Tailwind entry and font theme variables
   main.jsx             React entry point
 public/
+  fonts/               Self-hosted Fraunces, Jost and Bodoni Moda (woff2, latin and latin-ext)
   merak-mark.svg       Brand mark and favicon
   hero-cake.mp4        Hero background video (muted, no controls)
   hero-poster.jpg      Hero video poster image
@@ -111,7 +114,7 @@ Before releasing changes, run the build and lint checks and try product selectio
 
 ## Design and media
 
-The interface uses pink `#ff8fab`, blush `#ffe1ea`, porcelain `#fff6f8`, and deep berry `#3a1d23`, with Fraunces for headings, Jost for body text, and Bodoni Moda for the hero word. Corners are square and text is never italic. Product photography is served from Unsplash; fonts are served from Google Fonts. External images and fonts remain subject to their respective providers' terms.
+The interface uses pink `#ff8fab`, blush `#ffe1ea`, porcelain `#fff6f8`, and deep berry `#3a1d23`, with Fraunces for headings, Jost for body text, and Bodoni Moda for the hero word. Colours, type, spacing and shapes are defined once in `src/styles/tokens.css`. Images use arches, buttons use soft pills, and section breaks use waves. Text is never italic. Product photography is served from Unsplash and remains subject to Unsplash's terms. Fonts are self-hosted under the SIL Open Font License.
 
 ## Author
 

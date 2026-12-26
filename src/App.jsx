@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import './merak.css';
+import { AnimatePresence } from 'framer-motion';
+import { flushSync } from 'react-dom';
+import { mountMotion, scrollToTop } from './motion/runtime';
+import { ScrollTrigger } from './motion/gsap';
 import { RouterContext, readPath } from './lib/router-context';
-import { prefersReducedMotion } from './lib/device';
+
 import { offers } from './data/offers';
 import { getCategories, getFeaturedProducts } from './data/products';
 import { getPage } from './data/pages';
@@ -30,7 +32,7 @@ import WorkWithMePage from './pages/WorkWithMe';
 import NotFoundPage from './pages/NotFound';
 
 export default function App() {
-  const loading = useLoader(1800);
+  const { loading, ready, complete } = useLoader();
   const [route, setRoute] = useState(readPath);
   const [cover, setCover] = useState(null);
   const [bag, setBag] = useState(false);
@@ -39,6 +41,10 @@ export default function App() {
   const [toast, setToast] = useState('');
   const pendingRef = useRef(null);
   const coverRef = useRef(null);
+  const transitionFrame = useRef(null);
+  const queuedPop = useRef(null);
+  useEffect(() => mountMotion(), []);
+  useEffect(() => () => cancelAnimationFrame(transitionFrame.current), []);
 
   useEffect(() => { coverRef.current = cover; }, [cover]);
 
@@ -52,14 +58,14 @@ export default function App() {
   const navPath = page.type === 'product' ? '/collection' : route;
 
   usePageMeta(page);
-  useBodyScrollLock(bag || (offer && !loading) || Boolean(cover));
+  useBodyScrollLock(loading || Boolean(cover) || nav);
 
   useEffect(() => {
     const onPop = () => {
       const to = readPath();
-      if (to === route) return;
       setMega(false); setNav(false); setBag(false);
-      if (coverRef.current) { setRoute(to); window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); return; }
+      if (coverRef.current) { queuedPop.current = to; return; }
+      if (to === route) return;
       setCover({ to, phase: 'in', push: false });
     };
     window.addEventListener('popstate', onPop);
@@ -77,7 +83,6 @@ export default function App() {
     if (push) window.history.pushState({}, '', to);
     setRoute(to);
     applyPending();
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   };
 
   const navigate = (to) => {
@@ -85,7 +90,7 @@ export default function App() {
     setMega(false);
     setNav(false);
     if (target === route) {
-      if (!bag && !cover) window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!bag && !cover) scrollToTop(false);
       return;
     }
     if (cover) return;
@@ -95,22 +100,29 @@ export default function App() {
   const onCoverDone = () => {
     if (!cover) return;
     if (cover.phase === 'in') {
-      commitRoute(cover.to, cover.push);
-      window.setTimeout(() => {
-        setCover((current) => (current && current.phase === 'in' ? { ...current, phase: 'out' } : current));
-      }, 140);
-    } else {
-      setCover(null);
-    }
+      const to = queuedPop.current || cover.to;
+      const push = queuedPop.current ? false : cover.push;
+      queuedPop.current = null;
+      flushSync(() => commitRoute(to, push));
+      transitionFrame.current = requestAnimationFrame(() => {
+        scrollToTop();
+        ScrollTrigger.refresh();
+        document.querySelector('main')?.focus({ preventScroll: true });
+        setCover(current => current ? { ...current, phase: 'out' } : null);
+      });
+    } else if (queuedPop.current) {
+      const to = queuedPop.current;
+      queuedPop.current = null;
+      setCover({ to, push: false, phase: 'in' });
+    } else setCover(null);
   };
-
   const goToCategory = (category) => {
     setMega(false);
     setNav(false);
     if (route === '/collection') {
       filters.setCategory(category);
       filters.setQuery('');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollToTop(false);
       return;
     }
     pendingRef.current = { ...(pendingRef.current || {}), category };
@@ -132,7 +144,7 @@ export default function App() {
     setToast('A little pleasure, added to your bag.');
   };
 
-  const softCover = prefersReducedMotion();
+
   const coverLabel = cover ? getPage(cover.to).label : '';
 
   const renderPage = () => {
@@ -151,27 +163,21 @@ export default function App() {
   return (
     <RouterContext.Provider value={{ path: navPath, navigate }}>
       <div className="merak">
-        <AnimatePresence>
-          {loading && <Loader />}
-        </AnimatePresence>
+        {loading && <Loader ready={ready} onComplete={complete} />}
 
         <Ribbon offers={offers} />
 
         <Header navPath={navPath} categories={categories} featured={featured} count={cart.count} nav={nav} setNav={setNav} mega={mega} setMega={setMega} onOpenBag={openBag} goToCategory={goToCategory} />
 
-        <motion.main key={route} className="page" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5, ease: [.22, 1, .36, 1] }}>
+        <main key={route} className="page" tabIndex={-1}>
           {renderPage()}
-        </motion.main>
+        </main>
 
         <Footer />
 
-        <AnimatePresence>
-          {cover && <PageCover key="page-cover" label={coverLabel} phase={cover.phase} softCover={softCover} onAnimationComplete={onCoverDone} />}
-        </AnimatePresence>
+          {cover && <PageCover key="page-cover" label={coverLabel} phase={cover.phase} onAnimationComplete={onCoverDone} />}
 
-        <AnimatePresence>
-          {toast && <Toast message={toast} />}
-        </AnimatePresence>
+        {toast && <Toast message={toast} />}
 
         <AnimatePresence>
           {offer && !bag && !loading && !cover && <OfferDialog onClose={closeOffer} onAccept={acceptOffer} />}
