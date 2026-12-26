@@ -1,14 +1,13 @@
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
-import TextReveal from '../motion/TextReveal';
 import Parallax from '../motion/Parallax';
 import HeroVideo from '../components/HeroVideo';
 import { Link } from '../lib/router';
 
-export default function Hero({ loading }) {
+export default function Hero() {
   return (
     <section className="hero hero-editorial" id="top" aria-labelledby="hero-title">
       <div className="hero-editorial-copy">
-        <h1 id="hero-title"><TextReveal as="span" className="hero-title-line hero-title-line-basic" enabled={!loading}>Some moments deserve</TextReveal><TextReveal as="span" className="hero-title-line hero-title-line-brand" enabled={!loading}>merak</TextReveal></h1>
+        <h1 id="hero-title"><span className="hero-title-line hero-title-line-basic">Some moments deserve</span><span className="hero-title-line hero-title-line-brand">merak</span></h1>
         <Link className="button dark" to="/collection">Explore the collection <ArrowRight size={17} /></Link>
       </div>
       <Parallax className="hero-editorial-media" distance={3} aria-hidden="true">
