@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://merak-by-deep.vercel.app/sitemap.xml

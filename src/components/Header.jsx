@@ -5,7 +5,7 @@ import Logo from './Logo';
 import { Link } from '../lib/router';
 import { useRouter } from '../lib/router-context';
 import { canHover } from '../lib/device';
-import { photo } from '../lib/media';
+import { photo, photoSrcSet } from '../lib/media';
 import { money } from '../lib/format';
 
 export default function Header({ navPath, categories, featured, count, nav, setNav, mega, setMega, onOpenBag, goToCategory }) {
@@ -51,7 +51,7 @@ export default function Header({ navPath, categories, featured, count, nav, setN
 
   return (
     <header ref={headerRef} onMouseLeave={() => setMega(false)} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMega(false); }}>
-      <Logo href="/" tagline label="merak home" onClick={logoClick} />
+      <Logo href="/" tagline onClick={logoClick} />
       <nav data-lenis-prevent={nav ? true : undefined} className={nav ? 'nav open' : 'nav'} aria-label="Main">
         <a href="/collection" ref={triggerRef} className="nav-trigger" aria-expanded={mega} aria-controls="mega-menu" onMouseEnter={() => { if (canHover()) setMega(true); }} onFocus={() => { if (canHover()) setMega(true); }} onClick={onTriggerClick}>The collection <ChevronDown size={13} /></a>
         <div className="nav-cats" aria-label="Collection categories">
@@ -78,7 +78,7 @@ export default function Header({ navPath, categories, featured, count, nav, setN
               <div className="mega-featured">
                 {featured.map((p) => (
                   <Link className="mega-card" key={p.id} to={`/collection/${p.slug}`} onClick={() => setMega(false)}>
-                    <div className="mega-card-image"><img src={photo(p.image, 600)} alt={p.name} /></div>
+                    <div className="mega-card-image"><img src={photo(p.image, 480)} srcSet={photoSrcSet(p.image, [240, 360, 480, 600])} sizes="(max-width: 650px) 42vw, 180px" alt={p.name} width="480" height="600" loading="lazy" /></div>
                     <h3>{p.name}</h3>
                     <p>{money(p.price)}</p>
                   </Link>

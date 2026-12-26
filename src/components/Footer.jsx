@@ -14,7 +14,7 @@ export default function Footer() {
   return (
     <footer>
       <div className="footer-top">
-        <div><Logo href="/" label="merak home" onClick={logoClick} /><p>For moments worth savouring.</p></div>
+        <div><Logo href="/" onClick={logoClick} /><p>For moments worth savouring.</p></div>
         <div>
           <p className="eyebrow">Explore</p>
           <Link to="/collection">The collection</Link>

@@ -26,7 +26,7 @@ export default function Collection({ filters }) {
             <select aria-label="Sort collection" value={sort} onChange={(e) => setSort(e.target.value)}><option value="curated">Our selection</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
           </div>
         </div>
-        <div className="products">{filtered.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+        <div className="products">{filtered.map((p, index) => <ProductCard key={p.id} product={p} priority={index === 0} />)}</div>
         {!filtered.length && <div className="empty"><Search /><h3>No creations found.</h3><button onClick={() => { setQuery(''); setCategory('All creations'); }}>Explore the full collection</button></div>}
       </section>
       <Wave from="#ffe1ea" to="#3a1d23" flip />

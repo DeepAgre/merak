@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, ShoppingBag, Truck } from 'lucide-react';
 import Wave from '../components/Wave';
 import { Link } from '../lib/router';
-import { photo } from '../lib/media';
+import { photo, photoSrcSet } from '../lib/media';
 import { money } from '../lib/format';
 
 export default function Product({ product, onAdd }) {
@@ -18,7 +18,7 @@ export default function Product({ product, onAdd }) {
           <span>{product.category}</span>
         </nav>
         <div className="product-detail">
-          <img src={photo(product.image, 1200)} alt={product.name} />
+          <img src={photo(product.image, 960)} srcSet={photoSrcSet(product.image)} sizes="(max-width: 650px) 90vw, 50vw" alt={product.name} width="960" height="1200" fetchPriority="high" />
           <div className="detail-copy">
             <p className="eyebrow">{product.category}</p>
             <h1>{product.name}</h1>

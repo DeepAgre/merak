@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, CreditCard, MapPin, Minus, Plus, RotateCcw, ShieldCheck, ShoppingBag, Truck } from 'lucide-react';
 import Dialog from './Dialog';
 import { useRouter } from '../lib/router-context';
-import { photo } from '../lib/media';
+import { photo, photoSrcSet } from '../lib/media';
 import { money, tomorrow } from '../lib/format';
 
 function OrderSummary({ items, subtotal, saving, shipping, total }) {
@@ -46,7 +46,7 @@ export default function BagDrawer({ onClose, cart, checkout }) {
 
       {step === 0 && (!items.length ? <div className="empty bag-empty"><ShoppingBag size={38} /><h3>A little room for indulgence.</h3><p>Your bag is waiting for something lovely.</p><button className="button dark" onClick={() => { close(); navigate('/collection'); }}>Explore the collection <ArrowRight size={17} /></button></div> : <>
         <p className="shipping-note"><Truck size={16} />{subtotal >= 2500 ? 'Your selection includes complimentary delivery.' : `${money(2500 - subtotal)} away from complimentary delivery.`}</p>
-        {items.map(item => <div className="bag-item" key={item.key}><img src={photo(item.image, 250)} alt={item.name} width="80" height="100" /><div><h3>{item.name}</h3><p>{item.portion} · {money(item.price)}</p><div className="quantity"><button aria-label={`Reduce ${item.name}`} onClick={() => changeQty(item.key, -1)}><Minus size={13} /></button><span>{item.qty}</span><button aria-label={`Increase ${item.name}`} onClick={() => changeQty(item.key, 1)}><Plus size={13} /></button><button className="remove" onClick={() => removeItem(item.key)}>Remove</button></div></div></div>)}
+        {items.map(item => <div className="bag-item" key={item.key}><img src={photo(item.image, 160)} srcSet={photoSrcSet(item.image, [160, 240])} sizes="80px" alt={item.name} width="80" height="100" loading="lazy" /><div><h3>{item.name}</h3><p>{item.portion} · {money(item.price)}</p><div className="quantity"><button aria-label={`Reduce ${item.name}`} onClick={() => changeQty(item.key, -1)}><Minus size={13} /></button><span>{item.qty}</span><button aria-label={`Increase ${item.name}`} onClick={() => changeQty(item.key, 1)}><Plus size={13} /></button><button className="remove" onClick={() => removeItem(item.key)}>Remove</button></div></div></div>)}
         <form className="promo" onSubmit={applyCode}><input aria-label="Offer code" placeholder="Your invitation code" value={code} onChange={event => setCode(event.target.value)} /><button>Apply</button></form>
         <p role="status" className="code-feedback">{codeError || (saving ? 'MERAK10 is active in this bag.' : '')}</p>
         <OrderSummary {...summary} />

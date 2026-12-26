@@ -99,8 +99,9 @@ public/
   hero-poster.jpg      Hero video poster image
   Deep_Prakash_Agre_Resume.pdf
 backend/              FastAPI, PostgreSQL models, seed data, local database helper, tests
-vercel.json            Rewrites every path to index.html for deep links
-index.html             Page title and sharing metadata
+vercel.json            Clean page URLs and an SPA fallback for unknown paths
+index.html             Default sharing metadata and early hero image preload
+scripts/generate-seo.mjs  Build-time page metadata, product data and sitemap
 ```
 
 The storefront requests published content from `VITE_CONTENT_API_URL/api/content`. If no API URL is configured or the request fails, the local data in `src/data/` supplies the storefront. Adjust styling in `src/merak.css` and work-with-me copy in `src/sections/BusinessContact.jsx`.
@@ -109,9 +110,11 @@ The storefront requests published content from `VITE_CONTENT_API_URL/api/content
 
 Import this repository into Vercel using the Vite preset. Set the build command to `npm run build` and the output directory to `dist`. The production branch is `main`.
 
-`vercel.json` rewrites every path to `index.html`, so direct links such as `/collection` and `/gifting` open the app instead of a 404. Static files in `public/` and `dist/` are still served first.
+The build creates HTML for the five main pages and each published product in the build-time catalogue. These files contain a canonical URL, Open Graph image and product structured data where relevant. It also creates `sitemap.xml`; `public/robots.txt` points to it. Vercel serves the known pages at clean URLs, then uses the SPA fallback for unknown paths. A new backend product needs a fresh frontend build before it appears in the sitemap and static sharing tags.
 
 Before releasing changes, run the build and lint checks and try product selection, bag updates, discount application, and checkout at desktop and mobile widths.
+
+See [Phase 8 quality results and deployment checklist](docs/PHASE8_LAUNCH.md).
 
 The current Vercel link serves the local sample catalogue. To publish database edits there, deploy the FastAPI service with a hosted PostgreSQL database and set Vercel's `VITE_CONTENT_API_URL` to the public HTTPS API origin. The PostgreSQL instance on a developer's computer cannot serve the live site. See [backend deployment notes](backend/README.md#publishing).
 

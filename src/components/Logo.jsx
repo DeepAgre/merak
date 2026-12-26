@@ -16,7 +16,7 @@ export function BrandMark({ className = '' }) {
   );
 }
 
-export default function Logo({ href, tagline = false, label = 'merak home', className = '', onClick }) {
+export default function Logo({ href, tagline = false, className = '', onClick }) {
   const content = (
     <>
       <BrandMark />
@@ -24,5 +24,5 @@ export default function Logo({ href, tagline = false, label = 'merak home', clas
     </>
   );
   const classes = `brand ${className}`.trim();
-  return href ? <a href={href} className={classes} aria-label={label} onClick={onClick}>{content}</a> : <span className={classes}>{content}</span>;
+  return href ? <a href={href} className={classes} onClick={onClick}>{content}</a> : <span className={classes}>{content}</span>;
 }

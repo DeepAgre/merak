@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { SITE_URL } from '../data/pages';
+import { imageAltForPage, imageForPage, productStructuredData } from '../lib/seo';
 
 const setNamedMeta = (name, content) => {
   let el = document.head.querySelector(`meta[name="${name}"]`);
@@ -31,6 +32,21 @@ export default function usePageMeta(meta) {
     setPropertyMeta('og:description', meta.description);
     setPropertyMeta('og:url', url);
     setPropertyMeta('og:type', meta.type === 'product' ? 'product' : 'website');
+    setPropertyMeta('og:image', imageForPage(meta));
+    setPropertyMeta('og:image:alt', imageAltForPage(meta));
+    setNamedMeta('twitter:card', 'summary_large_image');
+
+    let structuredData = document.head.querySelector('#product-jsonld');
+    const product = productStructuredData(meta);
+    if (product) {
+      if (!structuredData) {
+        structuredData = document.createElement('script');
+        structuredData.id = 'product-jsonld';
+        structuredData.type = 'application/ld+json';
+        document.head.appendChild(structuredData);
+      }
+      structuredData.textContent = JSON.stringify(product);
+    } else if (structuredData) structuredData.remove();
 
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (!canonical) {

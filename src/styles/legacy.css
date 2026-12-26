@@ -161,7 +161,7 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500}
 .toast{font-size:13px;padding:15px 18px}}
 .reviews{padding:92px 0 78px;background:var(--blush);border-top:1px solid #ffd0dc;overflow:hidden}
 .reviews-head{text-align:center;padding:0 24px;margin-bottom:46px}
-.reviews-head .eyebrow{color:var(--pink-deep)}
+.reviews-head .eyebrow{color:var(--accent-text)}
 .reviews h2{font-size:clamp(40px,4.2vw,62px);line-height:1.05;margin-top:14px}
 .reviews-rating{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:14.5px;letter-spacing:.3px;color:var(--muted);margin-top:18px}
 .reviews-rating strong{color:var(--berry);font-weight:500}
@@ -302,7 +302,7 @@ i,cite,address,dfn,var,blockquote{font-style:normal}
 .detail-copy h1{font-size:45px;line-height:1;margin:20px 0;font-family:'Fraunces',Georgia,serif;font-weight:500}
 .detail-copy .sizes-label{font-size:13px}
 .breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;max-width:1180px;margin:0 auto 24px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.breadcrumb a{color:var(--pink-ink);border-bottom:1px solid transparent;transition:border-color .2s}
+.breadcrumb a{color:var(--accent-text);border-bottom:1px solid transparent;transition:border-color .2s}
 .breadcrumb a:hover{border-color:var(--pink-ink)}
 .product-page-more{display:flex;justify-content:center;max-width:1180px;margin:36px auto 0}
 .not-found{background:var(--blush);text-align:center;padding:110px 6% 130px}

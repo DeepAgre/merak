@@ -54,8 +54,6 @@ export function mountMotion() {
   window.history.scrollRestoration = 'manual';
   let frame;
   const refresh = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => ScrollTrigger.refresh()); };
-  const onLoad = event => { if (event.target instanceof HTMLImageElement) refresh(); };
-  document.addEventListener('load', onLoad, true);
   let disposed = false;
   document.fonts?.ready.then(() => { if (!disposed) refresh(); });
   // Read-only diagnostics used by the lifecycle regression tests, never exposed in production.
@@ -68,7 +66,6 @@ export function mountMotion() {
     disposed = true;
     cancelAnimationFrame(frame);
     preference.removeEventListener('change', sync);
-    document.removeEventListener('load', onLoad, true);
     gsap.ticker.remove(tick);
     lenis?.off('scroll', ScrollTrigger.update);
     lenis?.destroy();

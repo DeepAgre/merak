@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { mountMotion, scrollToTop } from './motion/runtime';
 import { ScrollTrigger } from './motion/gsap';
@@ -22,8 +21,6 @@ import Footer from './components/Footer';
 import Loader from './components/Loader';
 import PageCover from './components/PageCover';
 import Toast from './components/Toast';
-import OfferDialog from './components/OfferDialog';
-import BagDrawer from './components/BagDrawer';
 import HomePage from './pages/Home';
 import CollectionPage from './pages/Collection';
 import ProductPage from './pages/Product';
@@ -31,6 +28,8 @@ import PhilosophyPage from './pages/Philosophy';
 import GiftingPage from './pages/Gifting';
 import WorkWithMePage from './pages/WorkWithMe';
 import NotFoundPage from './pages/NotFound';
+
+const DialogLayer = lazy(() => import('./components/DialogLayer'));
 
 export default function App() {
   const { loading, ready, complete } = useLoader();
@@ -40,6 +39,7 @@ export default function App() {
   const [nav, setNav] = useState(false);
   const [mega, setMega] = useState(false);
   const [toast, setToast] = useState('');
+  const [dialogLayerLoaded, setDialogLayerLoaded] = useState(false);
   const [, refreshContent] = useState(0);
   const pendingRef = useRef(null);
   const coverRef = useRef(null);
@@ -58,14 +58,15 @@ export default function App() {
   const cart = useCart();
   const checkout = useCheckout();
   const filters = useCollectionFilters();
-  const { offer, closeOffer } = useWelcomeOffer(loading);
+  const { offer, closeOffer } = useWelcomeOffer(loading, setDialogLayerLoaded);
+  const showOffer = Boolean(offer && !bag && !loading && !cover);
   const categories = getCategories();
   const featured = getFeaturedProducts();
   const page = getPage(route);
   const navPath = page.type === 'product' ? '/collection' : route;
 
   usePageMeta(page);
-  useBodyScrollLock(loading || Boolean(cover) || nav);
+  useBodyScrollLock(loading || Boolean(cover) || nav || bag || showOffer);
 
   useEffect(() => {
     const onPop = () => {
@@ -138,7 +139,7 @@ export default function App() {
 
   useEffect(() => { if (!toast) return undefined; const t = setTimeout(() => setToast(''), 3000); return () => clearTimeout(t); }, [toast]);
 
-  const openBag = () => { checkout.setStep(0); setBag(true); };
+  const openBag = () => { checkout.setStep(0); setDialogLayerLoaded(true); setBag(true); };
 
   const acceptOffer = () => {
     cart.acceptBenefit();
@@ -186,13 +187,7 @@ export default function App() {
 
         {toast && <Toast message={toast} />}
 
-        <AnimatePresence>
-          {offer && !bag && !loading && !cover && <OfferDialog onClose={closeOffer} onAccept={acceptOffer} />}
-        </AnimatePresence>
-
-        <AnimatePresence>
-          {bag && <BagDrawer onClose={() => setBag(false)} cart={cart} checkout={checkout} />}
-        </AnimatePresence>
+        {dialogLayerLoaded && <Suspense fallback={null}><DialogLayer showOffer={showOffer} bag={bag} closeOffer={closeOffer} acceptOffer={acceptOffer} closeBag={() => setBag(false)} cart={cart} checkout={checkout} /></Suspense>}
       </div>
     </RouterContext.Provider>
   );

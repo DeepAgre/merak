@@ -1,4 +1,4 @@
-import { getProduct } from './products';
+import { getProduct } from './products.js';
 
 export const SITE_URL = 'https://merak-by-deep.vercel.app';
 

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/generate-seo.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "test:motion": "playwright test"
@@ -20,6 +20,7 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.39.1",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.0.0",

@@ -18,7 +18,7 @@ export default function Hero({ loading }) {
         <img className="hero-photo" src="/hero-poster.jpg" alt="" width="1200" height="900" fetchPriority="high" />
         <HeroVideo />
       </Parallax>
-      <a className="hero-scroll" href="#made-in-layers" aria-label="Scroll to Made in layers"><span>Discover the story</span><ArrowDownRight size={19} /></a>
+      <a className="hero-scroll" href="#made-in-layers" aria-label="Discover the story: Made in layers"><span>Discover the story</span><ArrowDownRight size={19} /></a>
     </section>
   );
 }
