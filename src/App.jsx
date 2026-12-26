@@ -1,13 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { flushSync } from 'react-dom';
 import { mountMotion, scrollToTop } from './motion/runtime';
 import { ScrollTrigger } from './motion/gsap';
 import { RouterContext, readPath } from './lib/router-context';
 
-import { offers } from './data/offers';
+import { getOffers } from './data/offers';
 import { getCategories, getFeaturedProducts } from './data/products';
 import { getPage } from './data/pages';
+import { loadContent } from './lib/contentApi';
 import useLoader from './hooks/useLoader';
 import useWelcomeOffer from './hooks/useWelcomeOffer';
 import useCart from './hooks/useCart';
@@ -39,11 +40,17 @@ export default function App() {
   const [nav, setNav] = useState(false);
   const [mega, setMega] = useState(false);
   const [toast, setToast] = useState('');
+  const [, refreshContent] = useState(0);
   const pendingRef = useRef(null);
   const coverRef = useRef(null);
   const transitionFrame = useRef(null);
   const queuedPop = useRef(null);
   useEffect(() => mountMotion(), []);
+  useEffect(() => {
+    const controller = new AbortController();
+    loadContent(controller.signal).then(loaded => { if (loaded && !controller.signal.aborted) refreshContent(version => version + 1); });
+    return () => controller.abort();
+  }, []);
   useEffect(() => () => cancelAnimationFrame(transitionFrame.current), []);
 
   useEffect(() => { coverRef.current = cover; }, [cover]);
@@ -52,9 +59,9 @@ export default function App() {
   const checkout = useCheckout();
   const filters = useCollectionFilters();
   const { offer, closeOffer } = useWelcomeOffer(loading);
-  const categories = useMemo(() => getCategories(), []);
-  const featured = useMemo(() => getFeaturedProducts(), []);
-  const page = useMemo(() => getPage(route), [route]);
+  const categories = getCategories();
+  const featured = getFeaturedProducts();
+  const page = getPage(route);
   const navPath = page.type === 'product' ? '/collection' : route;
 
   usePageMeta(page);
@@ -165,7 +172,7 @@ export default function App() {
       <div className="merak">
         {loading && <Loader ready={ready} onComplete={complete} />}
 
-        <Ribbon offers={offers} />
+        <Ribbon offers={getOffers()} />
 
         <Header navPath={navPath} categories={categories} featured={featured} count={cart.count} nav={nav} setNav={setNav} mega={mega} setMega={setMega} onOpenBag={openBag} goToCategory={goToCategory} />
 

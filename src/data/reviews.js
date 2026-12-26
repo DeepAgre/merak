@@ -4,3 +4,7 @@ export const reviewRows = [
 ];
 
 export const reviewTones = ['tone-1', 'tone-2', 'tone-3', 'tone-4'];
+
+let activeReviewRows = reviewRows;
+export const getReviewRows = () => activeReviewRows;
+export const setRemoteReviews = entries => { activeReviewRows = [entries.filter((_, index) => index % 2 === 0), entries.filter((_, index) => index % 2 === 1)].filter(row => row.length); };

@@ -1,5 +1,5 @@
 import { Star } from 'lucide-react';
-import { reviewRows, reviewTones } from '../data/reviews';
+import { getReviewRows, reviewTones } from '../data/reviews';
 
 export default function Reviews() {
   return (
@@ -7,10 +7,10 @@ export default function Reviews() {
       <div className="reviews-head">
         <p className="eyebrow">Kind words</p>
         <h2>Our customers <em>love us.</em></h2>
-        <p className="reviews-rating"><span className="review-stars" aria-hidden="true">{Array.from({ length: 5 }, (_, i) => <Star key={i} size={13} fill="currentColor" strokeWidth={0} />)}</span><strong>5.0 star</strong><span>Based on all customer reviews</span></p>
+        <p className="reviews-rating"><span className="review-stars" aria-hidden="true">{Array.from({ length: 5 }, (_, i) => <Star key={i} size={13} fill="currentColor" strokeWidth={0} />)}</span><strong>Sample reviews</strong><span>for this fictional storefront</span></p>
       </div>
       <div className="reviews-rows">
-        {reviewRows.map((row, r) => (
+        {getReviewRows().map((row, r) => (
           <div className={`reviews-track${r ? ' is-lower' : ''}`} key={r}>
             <div className="reviews-marquee">
               {[...row, ...row].map(([name, text], i) => (

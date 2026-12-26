@@ -52,7 +52,7 @@ Real commerce would require server-side pricing and validation, a merchant payme
 
 ## Technology
 
-React 19, Vite 6, Framer Motion, Lucide icons, and hand-written CSS. Tailwind CSS v4 runs through the Vite plugin for base reset and font theme variables. Fraunces, Jost and Bodoni Moda are self-hosted in `public/fonts`. Lenis powers smooth scrolling; GSAP ScrollTrigger and SplitText handle reveals and route motion. See `docs/MOTION.md`. The app is deployed on Vercel.
+React 19, Vite 6, Framer Motion, Lucide icons, and hand-written CSS. Tailwind CSS v4 runs through the Vite plugin for base reset and font theme variables. Fraunces, Jost and Bodoni Moda are self-hosted in `public/fonts`. Lenis powers smooth scrolling; GSAP ScrollTrigger and SplitText handle reveals and route motion. See `docs/MOTION.md`. The app is deployed on Vercel. A separate FastAPI and PostgreSQL service can supply the catalogue, offers, sample reviews and FAQs.
 
 ## Run locally
 
@@ -65,7 +65,7 @@ npm ci
 npm run dev
 ```
 
-No API keys or environment variables are required for the demo. The app does not read any `VITE_` variable.
+The built-in sample content works without a backend. To use PostgreSQL content locally, follow [the backend guide](backend/README.md), copy `.env.example` to `.env.local`, and start the API. Only the public API URL belongs in the Vite environment. The admin key stays on the server.
 
 | Command | Purpose |
 | --- | --- |
@@ -98,11 +98,12 @@ public/
   hero-cake.mp4        Hero background video (muted, no controls)
   hero-poster.jpg      Hero video poster image
   Deep_Prakash_Agre_Resume.pdf
+backend/              FastAPI, PostgreSQL models, seed data, local database helper, tests
 vercel.json            Rewrites every path to index.html for deep links
 index.html             Page title and sharing metadata
 ```
 
-Product content is defined in `src/data/products.js` behind `getProducts()`, `getProduct(slug)`, `getCategories()` and `getFeaturedProducts()`, so a CMS can replace the local data later. Offers, reviews, FAQs and page metadata live in `src/data/`. Adjust styling in `src/merak.css` and work-with-me copy in `src/sections/BusinessContact.jsx`.
+The storefront requests published content from `VITE_CONTENT_API_URL/api/content`. If no API URL is configured or the request fails, the local data in `src/data/` supplies the storefront. Adjust styling in `src/merak.css` and work-with-me copy in `src/sections/BusinessContact.jsx`.
 
 ## Deployment
 
@@ -111,6 +112,8 @@ Import this repository into Vercel using the Vite preset. Set the build command 
 `vercel.json` rewrites every path to `index.html`, so direct links such as `/collection` and `/gifting` open the app instead of a 404. Static files in `public/` and `dist/` are still served first.
 
 Before releasing changes, run the build and lint checks and try product selection, bag updates, discount application, and checkout at desktop and mobile widths.
+
+The current Vercel link serves the local sample catalogue. To publish database edits there, deploy the FastAPI service with a hosted PostgreSQL database and set Vercel's `VITE_CONTENT_API_URL` to the public HTTPS API origin. The PostgreSQL instance on a developer's computer cannot serve the live site. See [backend deployment notes](backend/README.md#publishing).
 
 ## Design and media
 

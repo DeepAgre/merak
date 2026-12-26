@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>merak content manager</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #3a1d23; background: #fff6f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #ffe1ea; padding: 1.5rem max(1rem, calc((100vw - 1100px)/2)); }
+    h1 { margin: 0; font: 2.4rem Georgia, serif; }
+    header p { margin: .3rem 0 0; }
+    main { max-width: 1100px; margin: auto; padding: 1.5rem 1rem 4rem; }
+    h2 { font: 1.8rem Georgia, serif; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; border: 1px solid #3a1d23; border-radius: 999px; padding: .55rem 1rem; color: #3a1d23; background: white; }
+    button:hover, button:focus-visible { background: #ffe1ea; }
+    button.primary { background: #3a1d23; color: white; }
+    button.primary:hover, button.primary:focus-visible { background: #683a46; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #a73359; outline-offset: 2px; }
+    label { display: grid; gap: .3rem; font-weight: 600; }
+    input, textarea { width: 100%; padding: .65rem .7rem; border: 1px solid #8e6a74; border-radius: .5rem; background: white; color: #3a1d23; }
+    input[type=checkbox] { width: auto; }
+    input[type=file] { border: 0; padding-left: 0; }
+    textarea { min-height: 5.5rem; resize: vertical; }
+    .row, nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
+    .key { max-width: 500px; margin: 1.5rem 0; }
+    .key button { margin-top: .5rem; }
+    #status { min-height: 1.5rem; font-weight: 600; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 400px); gap: 2rem; }
+    .card, form.editor { background: white; border: 1px solid #ddc0c9; border-radius: 1rem; padding: 1rem; margin: .7rem 0; }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .card p { margin: .25rem 0 .7rem; }
+    .muted { color: #65434d; }
+    form.editor { display: grid; gap: .8rem; align-content: start; }
+    .check { display: flex; align-items: center; gap: .6rem; }
+    .check span { font-weight: 600; }
+    #photo { max-width: 100%; }
+    [hidden] { display: none !important; }
+    @media (max-width: 750px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header><h1>merak</h1><p>Content manager · portfolio demo</p></header>
+  <main>
+    <p>Edit the storefront's catalogue and editorial content. Checkout remains a simulation.</p>
+    <div class="key"><label for="key">Private admin key</label><input id="key" type="password" autocomplete="off" placeholder="Paste your key from backend/.env"><button id="connect" class="primary" type="button">Open content</button><p class="muted">This key stays in this tab's memory. It is cleared when you close or reload the tab.</p></div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="workspace" hidden>
+      <nav aria-label="Content types" id="tabs"></nav>
+      <div class="layout">
+        <section><div class="row"><h2 id="list-title"></h2><button id="new" type="button">Add new</button></div><div id="items"></div></section>
+        <section><h2 id="edit-title">Add new</h2><form class="editor" id="editor"></form></section>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    const definitions = {
+      products: [ ['slug','URL name','text'], ['name','Name','text'], ['category','Category','text'], ['price','Price in rupees','number'], ['image','Image URL or photo ID','text'], ['note','Short note','text'], ['description','Description','textarea'], ['tag','Tag','text'], ['allergens','Allergens','text'], ['sizes','Sizes, separated by commas','text'], ['featured','Featured on home','checkbox'], ['published','Visible on website','checkbox'], ['sort_order','Display order','number'] ],
+      offers: [ ['text','Offer text','text'], ['action','Action label','text'], ['published','Visible on website','checkbox'], ['sort_order','Display order','number'] ],
+      reviews: [ ['name','Sample reviewer name','text'], ['text','Sample review text','textarea'], ['published','Visible on website','checkbox'], ['sort_order','Display order','number'] ],
+      faqs: [ ['question','Question','text'], ['answer','Answer','textarea'], ['published','Visible on website','checkbox'], ['sort_order','Display order','number'] ],
+    };
+    const $ = id => document.getElementById(id);
+    let key = '';
+    let type = 'products';
+    let entries = [];
+    const status = message => { $('status').textContent = message; };
+    const request = async (path, options = {}) => {
+      const response = await fetch(path, { ...options, headers: { 'X-Admin-Key': key, ...(options.headers || {}) } });
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}));
+        throw new Error(response.status === 401 ? 'The admin key is incorrect.' : `${response.status}: ${typeof body.detail === 'string' ? body.detail : 'Check the fields and try again.'}`);
+      }
+      return response.status === 204 ? null : response.json();
+    };
+    const optionButton = (label, onClick, className = '') => {
+      const button = document.createElement('button'); button.type = 'button'; button.textContent = label; button.className = className; button.addEventListener('click', onClick); return button;
+    };
+    const refresh = async () => {
+      entries = await request(`/admin/${type}`);
+      $('list-title').textContent = type[0].toUpperCase() + type.slice(1);
+      $('items').replaceChildren();
+      if (!entries.length) { const p = document.createElement('p'); p.textContent = 'No entries yet.'; $('items').append(p); }
+      entries.forEach(item => {
+        const card = document.createElement('article'); card.className = 'card';
+        const title = document.createElement('h3'); title.textContent = item.name || item.question || item.text;
+        const detail = document.createElement('p'); detail.className = 'muted'; detail.textContent = `${item.published ? 'Visible' : 'Hidden'} · Order ${item.sort_order}`;
+        const actions = document.createElement('div'); actions.className = 'actions';
+        actions.append(optionButton('Edit', () => showForm(item)));
+        actions.append(optionButton('Delete', async () => {
+          if (!confirm(`Delete ${title.textContent}? This cannot be undone.`)) return;
+          try { await request(`/admin/${type}/${item.id}`, { method: 'DELETE' }); await refresh(); showForm(); status('Entry deleted.'); }
+          catch (error) { status(error.message); }
+        }));
+        card.append(title, detail, actions); $('items').append(card);
+      });
+    };
+    const showForm = (item = null) => {
+      $('edit-title').textContent = item ? 'Edit entry' : 'Add new';
+      const form = $('editor'); form.replaceChildren(); form.dataset.id = item?.id || '';
+      definitions[type].forEach(([name, label, kind]) => {
+        const wrapper = document.createElement('label'); wrapper.className = kind === 'checkbox' ? 'check' : '';
+        const input = document.createElement(kind === 'textarea' ? 'textarea' : 'input');
+        if (kind !== 'textarea') input.type = kind;
+        input.name = name;
+        if (kind === 'checkbox') { input.checked = item ? Boolean(item[name]) : name === 'published'; wrapper.append(input, Object.assign(document.createElement('span'), { textContent: label })); }
+        else { const caption = document.createElement('span'); caption.textContent = label; input.value = item?.[name] == null ? (name === 'sort_order' ? '100' : '') : Array.isArray(item[name]) ? item[name].join(', ') : item[name]; input.required = !['tag'].includes(name); if (kind === 'number') input.min = name === 'price' ? '1' : '0'; wrapper.append(caption, input); }
+        form.append(wrapper);
+      });
+      if (type === 'products') {
+        const upload = document.createElement('label'); upload.textContent = 'Upload product photo';
+        const file = document.createElement('input'); file.type = 'file'; file.id = 'photo'; file.accept = 'image/jpeg,image/png,image/webp';
+        file.addEventListener('change', async () => {
+          if (!file.files[0]) return;
+          const data = new FormData(); data.append('file', file.files[0]);
+          try { const image = await request('/admin/media/upload', { method: 'POST', body: data }); form.elements.image.value = image.url; status('Photo uploaded. Save the product to use it.'); }
+          catch (error) { status(error.message); }
+        }); upload.append(file); form.append(upload);
+      }
+      const save = document.createElement('button'); save.type = 'submit'; save.className = 'primary'; save.textContent = item ? 'Save changes' : 'Add entry'; form.append(save);
+    };
+    $('editor').addEventListener('submit', async event => {
+      event.preventDefault(); const form = event.currentTarget; const data = {};
+      definitions[type].forEach(([name,,kind]) => {
+        const input = form.elements[name];
+        data[name] = kind === 'checkbox' ? input.checked : kind === 'number' ? Number(input.value) : name === 'sizes' ? input.value.split(',').map(s => s.trim()).filter(Boolean) : input.value.trim();
+      });
+      try {
+        await request(form.dataset.id ? `/admin/${type}/${form.dataset.id}` : `/admin/${type}`, { method: form.dataset.id ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        await refresh(); showForm(); status('Saved. Reload the storefront to see published changes.');
+      } catch (error) { status(error.message); }
+    });
+    $('new').addEventListener('click', () => showForm());
+    $('connect').addEventListener('click', async () => {
+      key = $('key').value.trim();
+      if (!key) { status('Paste your admin key first.'); return; }
+      try { await refresh(); $('workspace').hidden = false; $('key').value = ''; showForm(); status('Content is ready to edit.'); }
+      catch (error) { key = ''; status(error.message); }
+    });
+    Object.keys(definitions).forEach(name => $('tabs').append(optionButton(name[0].toUpperCase() + name.slice(1), async () => {
+      type = name; try { await refresh(); showForm(); status(''); } catch (error) { status(error.message); }
+    })));
+  </script>
+</body>
+</html>

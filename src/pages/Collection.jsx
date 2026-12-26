@@ -9,7 +9,7 @@ export default function Collection({ filters }) {
   const categories = getCategories();
   const filtered = products
     .filter((p) => (category === 'All creations' || p.category === category) && `${p.name} ${p.note}`.toLowerCase().includes(query.toLowerCase()))
-    .sort((a, b) => (sort === 'low' ? a.price - b.price : sort === 'high' ? b.price - a.price : a.id - b.id));
+    .sort((a, b) => (sort === 'low' ? a.price - b.price : sort === 'high' ? b.price - a.price : (a.sort_order ?? a.id) - (b.sort_order ?? b.id)));
 
   return (
     <>

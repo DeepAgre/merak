@@ -10,12 +10,14 @@ const products = [
 ];
 
 const FEATURED_IDS = [1, 2, 4];
+let activeProducts = products;
+export const setRemoteProducts = entries => { activeProducts = entries; };
 
-// Swap the body of these functions for a CMS fetch in Phase 7.
-export const getProducts = () => products;
 
-export const getProduct = (slug) => products.find((p) => p.slug === slug) || null;
+export const getProducts = () => activeProducts;
 
-export const getCategories = () => [...new Set(products.map((p) => p.category))];
+export const getProduct = (slug) => activeProducts.find((p) => p.slug === slug) || null;
 
-export const getFeaturedProducts = () => FEATURED_IDS.map((id) => products.find((p) => p.id === id)).filter(Boolean);
+export const getCategories = () => [...new Set(activeProducts.map((p) => p.category))];
+
+export const getFeaturedProducts = () => activeProducts === products ? FEATURED_IDS.map((id) => products.find((p) => p.id === id)).filter(Boolean) : (activeProducts.filter(p => p.featured).length ? activeProducts.filter(p => p.featured) : activeProducts).slice(0, 3);

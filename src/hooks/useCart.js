@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { getProducts } from '../data/products';
 
 const STORAGE_KEY = 'merak-bag';
 const BENEFIT_KEY = 'merak-benefit';
@@ -10,9 +9,8 @@ const loadBenefit = () => {
 const loadCart = () => {
   try {
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    const products = getProducts();
     return Array.isArray(stored)
-      ? stored.filter((item) => products.some((p) => p.id === item.productId) && Number.isFinite(item.price) && item.qty > 0)
+      ? stored.filter((item) => item && typeof item.key === 'string' && typeof item.name === 'string' && typeof item.image === 'string' && Number.isFinite(item.price) && item.price > 0 && Number.isInteger(item.qty) && item.qty > 0 && item.qty <= 99)
       : [];
   } catch {
     return [];

@@ -1,0 +1,239 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "slug": "noir-chocolate-gateau",
+      "name": "Noir chocolate gâteau",
+      "category": "Celebration cakes",
+      "price": 2400,
+      "image": "photo-1578985545062-69928b1d9587",
+      "note": "Dark chocolate · vanilla cream",
+      "description": "Layers of chocolate sponge, silky ganache and a delicate vanilla cream. A quietly dramatic centrepiece.",
+      "tag": "Signature",
+      "allergens": "Wheat, dairy, eggs",
+      "sizes": [
+        "500 g",
+        "1 kg"
+      ],
+      "featured": true,
+      "sort_order": 1
+    },
+    {
+      "id": 2,
+      "slug": "strawberry-cloud",
+      "name": "Strawberry cloud",
+      "category": "Celebration cakes",
+      "price": 2200,
+      "image": "photo-1464305795204-6f5bbfc7fb81",
+      "note": "Strawberry · whipped cream",
+      "description": "A light sponge layered with strawberry compote and whipped vanilla cream, finished with fresh berries.",
+      "tag": "Seasonal",
+      "allergens": "Wheat, dairy, eggs",
+      "sizes": [
+        "500 g",
+        "1 kg"
+      ],
+      "featured": true,
+      "sort_order": 2
+    },
+    {
+      "id": 3,
+      "slug": "midnight-cocoa-cupcake",
+      "name": "Midnight cocoa cupcake",
+      "category": "Petite desserts",
+      "price": 680,
+      "image": "photo-1576618148400-f54bed99fcfd",
+      "note": "Chocolate · soft buttercream",
+      "description": "Four little chocolate cakes with a generous swirl of buttercream. Made for sharing, or keeping.",
+      "tag": "Box of four",
+      "allergens": "Wheat, dairy, eggs",
+      "sizes": [
+        "4 pieces",
+        "8 pieces"
+      ],
+      "featured": false,
+      "sort_order": 3
+    },
+    {
+      "id": 4,
+      "slug": "parisian-macarons",
+      "name": "Parisian macarons",
+      "category": "Petite desserts",
+      "price": 950,
+      "image": "photo-1569864358642-9d1684040f43",
+      "note": "Almond · assorted ganaches",
+      "description": "Delicate almond shells with a selection of chocolate, vanilla and fruit fillings, presented in a keepsake box.",
+      "tag": "Gift favourite",
+      "allergens": "Almonds, dairy, eggs",
+      "sizes": [
+        "6 pieces",
+        "12 pieces"
+      ],
+      "featured": true,
+      "sort_order": 4
+    },
+    {
+      "id": 5,
+      "slug": "butter-croissant",
+      "name": "Butter croissant",
+      "category": "Viennoiserie",
+      "price": 320,
+      "image": "photo-1555507036-ab1f4038808a",
+      "note": "Cultured butter · golden layers",
+      "description": "A golden, crisp shell with a soft, open centre. An invitation to make a little more of your morning.",
+      "tag": "Morning ritual",
+      "allergens": "Wheat, dairy, eggs",
+      "sizes": [
+        "1 piece",
+        "2 pieces"
+      ],
+      "featured": false,
+      "sort_order": 5
+    },
+    {
+      "id": 6,
+      "slug": "cinnamon-morning-bun",
+      "name": "Cinnamon morning bun",
+      "category": "Viennoiserie",
+      "price": 380,
+      "image": "photo-1509365465985-25d11c17e812",
+      "note": "Cinnamon · brown sugar",
+      "description": "Soft rolled dough wrapped around cinnamon sugar and finished with a light glaze.",
+      "tag": "Slow mornings",
+      "allergens": "Wheat, dairy, eggs",
+      "sizes": [
+        "1 piece",
+        "2 pieces"
+      ],
+      "featured": false,
+      "sort_order": 6
+    },
+    {
+      "id": 7,
+      "slug": "chocolate-chunk-cookies",
+      "name": "Chocolate chunk cookies",
+      "category": "Cookies & breads",
+      "price": 720,
+      "image": "photo-1499636136210-6f4ee915583e",
+      "note": "Dark chocolate · sea salt",
+      "description": "Golden edges, a tender centre and generous pieces of dark chocolate. Finished with a little sea salt.",
+      "tag": "Box of six",
+      "allergens": "Wheat, dairy, eggs",
+      "sizes": [
+        "6 pieces",
+        "12 pieces"
+      ],
+      "featured": false,
+      "sort_order": 7
+    },
+    {
+      "id": 8,
+      "slug": "country-sourdough",
+      "name": "Country sourdough",
+      "category": "Cookies & breads",
+      "price": 540,
+      "image": "photo-1509440159596-0249088772ff",
+      "note": "Golden crust · gentle tang",
+      "description": "A beautifully crusted country loaf with a soft, textured interior. Slice generously and serve with butter.",
+      "tag": "The daily loaf",
+      "allergens": "Wheat",
+      "sizes": [
+        "1 loaf",
+        "2 loaves"
+      ],
+      "featured": false,
+      "sort_order": 8
+    }
+  ],
+  "offers": [
+    {
+      "text": "Complimentary delivery on orders above ₹2,500",
+      "action": "Explore the collection",
+      "sort_order": 1
+    },
+    {
+      "text": "A warm welcome — 10% off your first order",
+      "action": "Shop now",
+      "sort_order": 2
+    },
+    {
+      "text": "Hurry — fresh batches are made every morning",
+      "action": "Order today",
+      "sort_order": 3
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Ananya S.",
+      "text": "The noir gâteau was the quiet star of my mother’s birthday. Deep, rich and not too sweet.",
+      "sort_order": 1
+    },
+    {
+      "name": "Rohan M.",
+      "text": "Butter croissants arrive warm and shatteringly crisp. My Sunday mornings are sorted.",
+      "sort_order": 2
+    },
+    {
+      "name": "Priya K.",
+      "text": "Ordered macarons for a client gift. The box looked so beautiful that nobody wanted to open it.",
+      "sort_order": 3
+    },
+    {
+      "name": "Kabir D.",
+      "text": "Delivery was right on time and the packaging was spotless. Small details, big difference.",
+      "sort_order": 4
+    },
+    {
+      "name": "Meera J.",
+      "text": "The strawberry cloud is light as air. Finished with fresh berries, exactly as promised.",
+      "sort_order": 5
+    },
+    {
+      "name": "Aditya N.",
+      "text": "Midnight cocoa cupcakes disappeared in ten minutes. The buttercream is silky, not heavy.",
+      "sort_order": 6
+    },
+    {
+      "name": "Sneha R.",
+      "text": "A handwritten note in the gift box made my sister tear up. Such a lovely touch.",
+      "sort_order": 7
+    },
+    {
+      "name": "Arjun V.",
+      "text": "Country sourdough with salted butter. Simple, honest and beautifully baked.",
+      "sort_order": 8
+    },
+    {
+      "name": "Isha T.",
+      "text": "Ordered for a house party. Every single plate came back empty. That says it all.",
+      "sort_order": 9
+    },
+    {
+      "name": "Neel P.",
+      "text": "The cinnamon morning bun is my new ritual. Warm, spiced and gone too soon.",
+      "sort_order": 10
+    }
+  ],
+  "faqs": [
+    {
+      "question": "When can I schedule delivery?",
+      "answer": "The demonstration checkout offers delivery from tomorrow, with morning, afternoon and evening windows. No real delivery is booked.",
+      "sort_order": 1
+    },
+    {
+      "question": "Can I include a gift message?",
+      "answer": "Yes. Add a personal message during checkout. It will appear in your order review.",
+      "sort_order": 2
+    },
+    {
+      "question": "What about allergens?",
+      "answer": "Each product lists its sample allergens. This is a fictional storefront; specifications are illustrative and should not be used for a real dietary decision.",
+      "sort_order": 3
+    },
+    {
+      "question": "Is this a real store?",
+      "answer": "merak is an ecommerce portfolio concept by Deep Prakash Agre. You can explore the complete shopping journey, including a simulated order confirmation. No payments or orders are sent.",
+      "sort_order": 4
+    }
+  ]
+}

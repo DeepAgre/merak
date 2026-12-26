@@ -13,18 +13,21 @@ export default function Ribbon({ offers }) {
     let timer;
     const sync = () => {
       clearInterval(timer);
-      if (!preference.matches) timer = setInterval(() => setRibbon((i) => (i + 1) % offers.length), 4500);
+      if (!preference.matches && offers.length) timer = setInterval(() => setRibbon((i) => (i + 1) % offers.length), 4500);
     };
     sync();
     preference.addEventListener('change', sync);
     return () => { clearInterval(timer); preference.removeEventListener('change', sync); };
   }, [offers.length]);
 
+  if (!offers.length) return null;
+  const active = offers[ribbon % offers.length];
+
   return (
     <div className="ribbon" role="region" aria-label="Store offers">
       <MotionEntrance key={ribbon}>
         <Link className="ribbon-item" to="/collection">
-          <Sparkles size={12} /><span>{offers[ribbon].text}</span><strong>{offers[ribbon].action} <ArrowRight size={12} /></strong>
+          <Sparkles size={12} /><span>{active.text}</span><strong>{active.action} <ArrowRight size={12} /></strong>
         </Link>
       </MotionEntrance>
     </div>
