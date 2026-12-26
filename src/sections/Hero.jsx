@@ -14,13 +14,8 @@ export default function Hero() {
     if (!sentence || !brand) return undefined;
 
     const measure = () => {
-      brand.style.transform = 'none';
-      const sentenceRange = document.createRange();
-      const brandRange = document.createRange();
-      sentenceRange.selectNodeContents(sentence);
-      brandRange.selectNodeContents(brand);
-      const sentenceWidth = sentenceRange.getBoundingClientRect().width;
-      const brandWidth = brandRange.getBoundingClientRect().width;
+      const sentenceWidth = sentence.offsetWidth;
+      const brandWidth = brand.offsetWidth;
       if (sentenceWidth && brandWidth) brand.style.transform = `scaleX(${sentenceWidth / brandWidth})`;
     };
 
