@@ -3,8 +3,8 @@ import { Check } from 'lucide-react';
 
 export default function Toast({ message }) {
   return (
-    <MotionEntrance role="status" className="toast">
+    <div className="toast-wrap"><MotionEntrance role="status" className="toast">
       <Check size={17} />{message}
-    </MotionEntrance>
+    </MotionEntrance></div>
   );
 }

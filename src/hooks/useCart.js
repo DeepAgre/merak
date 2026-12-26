@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react';
 import { getProducts } from '../data/products';
 
 const STORAGE_KEY = 'merak-bag';
+const BENEFIT_KEY = 'merak-benefit';
+const loadBenefit = () => {
+  try { return localStorage.getItem(BENEFIT_KEY) === 'MERAK10'; } catch { return false; }
+};
 
 const loadCart = () => {
   try {
@@ -18,12 +22,18 @@ const loadCart = () => {
 export default function useCart() {
   const [cart, setCart] = useState(loadCart);
   const [code, setCode] = useState('');
-  const [discount, setDiscount] = useState(false);
+  const [discount, setDiscount] = useState(loadBenefit);
   const [codeError, setCodeError] = useState('');
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch { /* Storage may be unavailable. */ }
   }, [cart]);
+  useEffect(() => {
+    try {
+      if (discount) localStorage.setItem(BENEFIT_KEY, 'MERAK10');
+      else localStorage.removeItem(BENEFIT_KEY);
+    } catch { /* Storage may be unavailable. */ }
+  }, [discount]);
 
   const count = cart.reduce((n, i) => n + i.qty, 0);
   const subtotal = cart.reduce((n, i) => n + i.qty * i.price, 0);
@@ -47,18 +57,19 @@ export default function useCart() {
 
   const removeItem = (key) => setCart((current) => current.filter((item) => item.key !== key));
 
-  const clearCart = () => setCart([]);
+  const clearCart = () => { setCart([]); setDiscount(false); setCode(''); setCodeError(''); };
 
   const applyCode = (event) => {
     event.preventDefault();
     const ok = code.trim().toUpperCase() === 'MERAK10';
-    setDiscount(ok);
+    if (ok) setDiscount(true);
     setCodeError(ok ? 'Welcome benefit applied.' : 'Please enter MERAK10 for the welcome benefit.');
   };
 
   const acceptBenefit = () => {
     setDiscount(true);
     setCode('MERAK10');
+    setCodeError('Welcome benefit applied.');
   };
 
   return { cart, count, subtotal, saving, shipping, total, code, setCode, codeError, applyCode, addToCart, changeQty, removeItem, clearCart, acceptBenefit };

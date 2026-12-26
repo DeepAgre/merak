@@ -14,6 +14,7 @@ import App from './App.jsx'
 import 'lenis/dist/lenis.css'
 import './styles/motion.css'
 import './styles/phase4.css'
+import './styles/phase6.css'
 
 const container = document.getElementById('root');
 const root = createRoot(container);

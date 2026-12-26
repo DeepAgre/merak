@@ -46,7 +46,7 @@ A full-screen pink cover plays during route changes. A welcome offer popup (`MER
 
 This repository is a fictional storefront, not an operating bakery. Checkout does not send orders, collect payments, or reserve deliveries. Product specifications, prices, offers, and delivery windows are illustrative.
 
-The bag is stored in `localStorage` under `merak-bag`. Offer dismissal is stored in `sessionStorage`. Delivery form values stay in page memory and are not sent to a backend. Use sample details when you try the checkout. Product images load from Unsplash. Fonts are served from this site.
+The bag is stored in `localStorage` under `merak-bag`; an applied `MERAK10` benefit is stored separately as `merak-benefit` so it survives reloads. Offer dismissal is stored in `sessionStorage`. Delivery form values stay in page memory and are not sent to a backend. Checkout displays a read-only sample card and lets visitors try success or recovery states. Closing during processing cancels the simulation. Use sample details when you try the checkout. Product images load from Unsplash. Fonts are served from this site.
 
 Real commerce would require server-side pricing and validation, a merchant payment integration, verified payment webhooks, persistent orders, inventory, fulfilment workflows, and appropriate business policies.
 
