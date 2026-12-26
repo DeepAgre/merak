@@ -34,10 +34,11 @@ export default function HeroVideo() {
     <video
       ref={ref}
       className="hero-video"
+      autoPlay
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="auto"
       poster="/hero-poster.jpg"
       tabIndex={-1}
       disablePictureInPicture
