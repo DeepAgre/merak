@@ -8,21 +8,18 @@ export default function HeroVideo() {
     if (!video) return undefined;
     video.muted = true;
     let visible = false;
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const start = () => {
-      if (!visible || document.hidden || preference.matches) { video.pause(); return; }
+      if (!visible || document.hidden) { video.pause(); return; }
       const playing = video.play();
       if (playing) playing.catch(() => {});
     };
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; start(); });
     observer.observe(video);
-    preference.addEventListener('change', start);
     document.addEventListener('visibilitychange', start);
     window.addEventListener('focus', start);
     document.addEventListener('pointerdown', start);
     return () => {
       observer.disconnect();
-      preference.removeEventListener('change', start);
       video.pause();
       document.removeEventListener('visibilitychange', start);
       window.removeEventListener('focus', start);
