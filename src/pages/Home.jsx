@@ -1,4 +1,5 @@
 import Hero from '../sections/Hero';
+import MadeInLayers from '../sections/MadeInLayers';
 import ServiceStrip from '../sections/ServiceStrip';
 import Featured from '../sections/Featured';
 import Reviews from '../sections/Reviews';
@@ -8,6 +9,7 @@ export default function Home({ loading }) {
   return (
     <>
       <Hero loading={loading} />
+      <MadeInLayers />
       <ServiceStrip />
       <Wave from="#fff6f8" to="#ffe1ea" />
       <Featured />

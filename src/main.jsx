@@ -13,6 +13,7 @@ import './styles/footer.css'
 import App from './App.jsx'
 import 'lenis/dist/lenis.css'
 import './styles/motion.css'
+import './styles/phase4.css'
 
 const container = document.getElementById('root');
 const root = createRoot(container);

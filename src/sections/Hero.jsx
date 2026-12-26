@@ -1,28 +1,24 @@
+import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import TextReveal from '../motion/TextReveal';
 import Parallax from '../motion/Parallax';
-import { ArrowRight } from 'lucide-react';
 import HeroVideo from '../components/HeroVideo';
-import Wave from '../components/Wave';
 import { Link } from '../lib/router';
-import { photo } from '../lib/media';
-import useHeroFit from '../hooks/useHeroFit';
 
 export default function Hero({ loading }) {
-  const { lineRef, wordRef } = useHeroFit();
-
   return (
-    <section className="hero" id="top">
-      <Parallax className="hero-media" aria-hidden="true"><img className="hero-photo" src={photo('photo-1578985545062-69928b1d9587', 2000)} alt="" /><HeroVideo /></Parallax>
-      <div className="hero-shade" />
-      <div className="hero-copy">
-        <h1>
-          <TextReveal as="span" className="hero-line" elementRef={lineRef} enabled={!loading}>Some moments deserve</TextReveal>
-          <TextReveal as="span" className="hero-merak" elementRef={wordRef} enabled={!loading}>merak.</TextReveal>
-        </h1>
-        <Link className="button cream" to="/collection">Explore the collection <span className="button-arrow"><ArrowRight size={16} /></span></Link>
+    <section className="hero hero-editorial" id="top" aria-labelledby="hero-title">
+      <div className="hero-editorial-copy">
+        <p className="eyebrow">The art of a little more</p>
+        <h1 id="hero-title"><TextReveal as="span" enabled={!loading}>Some moments</TextReveal><TextReveal as="span" enabled={!loading}>deserve <strong>merak.</strong></TextReveal></h1>
+        <p className="hero-deck">A patisserie imagined for the celebrations you remember, and the ordinary days you choose to make special.</p>
+        <Link className="button dark" to="/collection">Explore the collection <ArrowRight size={17} /></Link>
+        <span className="hero-edition">A fictional patisserie · A portfolio experience</span>
       </div>
-      <div className="hero-bottom"><span>01</span><i /><span>SCROLL TO SAVOUR</span></div>
-      <Wave to="#fff6f8" className="hero-wave" />
+      <Parallax className="hero-editorial-media" distance={3} aria-hidden="true">
+        <img className="hero-photo" src="/hero-poster.jpg" alt="" width="1200" height="900" fetchPriority="high" />
+        <HeroVideo />
+      </Parallax>
+      <a className="hero-scroll" href="#made-in-layers" aria-label="Scroll to Made in layers"><span>Discover the story</span><ArrowDownRight size={19} /></a>
     </section>
   );
 }
