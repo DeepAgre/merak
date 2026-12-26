@@ -56,7 +56,7 @@ header .wordmark small {
   gap: 2px;
   padding: 5px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   background: var(--blush);
   color: var(--berry);
   font-size: var(--text-sm);
@@ -70,7 +70,7 @@ header .wordmark small {
   align-items: center;
   gap: 6px;
   padding: 10px 16px;
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   white-space: nowrap;
   color: var(--berry);
   transition: background var(--dur-fast), color var(--dur-fast);
@@ -123,7 +123,7 @@ header .wordmark small {
   height: 44px;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   background: var(--porcelain);
   color: var(--berry);
   transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast), transform var(--dur-fast);
@@ -160,7 +160,7 @@ header .wordmark small {
   min-width: 22px;
   height: 22px;
   padding: 0 6px;
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   background: var(--pink);
   color: var(--berry);
   font-size: var(--text-xs);
@@ -186,7 +186,7 @@ header .wordmark small {
   background: var(--porcelain);
   color: var(--berry);
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   box-shadow: var(--shadow-lift);
 }
 
@@ -244,7 +244,7 @@ header .wordmark small {
   gap: var(--space-2);
   margin-top: var(--space-5);
   padding: 12px 20px;
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   background: var(--berry);
   color: var(--porcelain);
   font-size: var(--text-xs);
@@ -276,7 +276,7 @@ header .wordmark small {
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--blush);
-  border-radius: var(--radius-arch-wide);
+  border-radius: 0;
 }
 
 .mega-card-image img {
@@ -363,7 +363,7 @@ header .wordmark small {
     background: var(--porcelain);
     color: var(--berry);
     border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
+    border-radius: 0;
     box-shadow: var(--shadow-lift);
     font-size: var(--text-base);
     z-index: 39;
@@ -375,7 +375,7 @@ header .wordmark small {
     align-items: center;
     justify-content: space-between;
     padding: 14px var(--space-4);
-    border-radius: var(--radius-pill);
+    border-radius: 0;
     white-space: normal;
   }
 
@@ -401,7 +401,7 @@ header .wordmark small {
   .nav.open .nav-cats button {
     padding: 9px 14px;
     border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
+    border-radius: 0;
     background: var(--porcelain);
     color: var(--berry);
     font-size: var(--text-sm);

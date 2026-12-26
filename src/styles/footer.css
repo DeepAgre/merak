@@ -92,7 +92,7 @@ footer .mark-accent {
   width: 44px;
   height: 44px;
   border: 1px solid var(--footer-line);
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   color: var(--porcelain);
   transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast);
 }
@@ -125,7 +125,7 @@ footer .mark-accent {
 .footer-bottom span:nth-child(2) {
   padding: 7px 14px;
   border: 1px solid var(--footer-line);
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   color: var(--blush);
 }
 
@@ -134,7 +134,7 @@ footer .mark-accent {
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   background: var(--pink);
   color: var(--berry);
   font-weight: 500;

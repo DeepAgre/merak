@@ -10,7 +10,6 @@ export default function Hero({ loading }) {
       <div className="hero-editorial-copy">
         <p className="eyebrow">The art of a little more</p>
         <h1 id="hero-title"><TextReveal as="span" enabled={!loading}>Some moments</TextReveal><TextReveal as="span" enabled={!loading}>deserve <strong>merak.</strong></TextReveal></h1>
-        <p className="hero-deck">A patisserie imagined for the celebrations you remember, and the ordinary days you choose to make special.</p>
         <Link className="button dark" to="/collection">Explore the collection <ArrowRight size={17} /></Link>
         <span className="hero-edition">A fictional patisserie · A portfolio experience</span>
       </div>
