@@ -8,7 +8,7 @@ export default function Hero({ loading }) {
   return (
     <section className="hero hero-editorial" id="top" aria-labelledby="hero-title">
       <div className="hero-editorial-copy">
-        <h1 id="hero-title"><TextReveal as="span" enabled={!loading}>Some moments</TextReveal><TextReveal as="span" enabled={!loading}>deserve <strong>merak.</strong></TextReveal></h1>
+        <h1 id="hero-title"><TextReveal as="span" className="hero-title-line hero-title-line-basic" enabled={!loading}>Some moments deserve</TextReveal><TextReveal as="span" className="hero-title-line hero-title-line-brand" enabled={!loading}>merak</TextReveal></h1>
         <Link className="button dark" to="/collection">Explore the collection <ArrowRight size={17} /></Link>
       </div>
       <Parallax className="hero-editorial-media" distance={3} aria-hidden="true">
